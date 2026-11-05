@@ -28,7 +28,7 @@ radiation_value_tt = {
 	category = state
 }
 #for modifier tooltip only
-radiation_decrease_tt = {
+radiation_delta_tt = {
 	color_type = bad
 	value_type = number
 	precision = 0
@@ -37,6 +37,18 @@ radiation_decrease_tt = {
 radiation_cleanup = {
 	color_type = good
 	value_type = percentage
+	precision = 0
+	category = state
+}
+radiation_corruption = {
+	color_type = bad
+	value_type = number
+	precision = 0
+	category = state
+}
+radiation_pollution = {
+	color_type = bad
+	value_type = number
 	precision = 0
 	category = state
 }

@@ -11,12 +11,20 @@ scripted_map_modes = {
 							check_variable = {
 								radiation_value > constant:radiation.lvl.deadly
 							}
+							ROOT = {
+								has_tech = radioactivity_activity
+							}
 						}
 						set_temp_variable = { red = 0.2 }
 						set_temp_variable = { green = 0.2 }
 						set_temp_variable = { blue = 0.2 }
 					}
-					else = {
+					else_if = {
+						limit = {
+							ROOT = {
+								has_tech = radioactivity_activity
+							}
+						}
 						set_temp_variable = {
 							t = {
 								value = 0.5
@@ -69,6 +77,14 @@ scripted_map_modes = {
 								min = 1
 								add = 0.5
 							}
+						}
+					}
+					else = {
+						set_temp_variable = {
+							red = 0
+						}
+						set_temp_variable = {
+							green = 1
 						}
 					}
 

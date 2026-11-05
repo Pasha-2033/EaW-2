@@ -77,49 +77,41 @@ nuke_population = {
 		}
 	}
 }
-#anti_nuke_bunker destructions (PREV should be country that dropped nuke)
-nuke_anb = {
-	set_temp_variable = {
-		anb_level = {
-			value = var:target_state:building_level@anti_nuke_bunker
-			subtract = {
-				value = random
-				multiply = {
-					value = var:actor_country:modifier@nuke_charge_power_factor
-					add = 1
-				}
-				multiply = damage_multiplier?1
-				max = 1
+#construction sites are not really buildings - they ignore damage
+restore_construction_site = {
+	hidden_effect = {
+		var:target_state = {
+			set_temp_variable = {
+				building_level = building_level@construction_site
 			}
-			round = yes
-		}
-	}
-	var:target_state = {
-		remove_building = {
-			type = anti_nuke_bunker
-			level = building_level@anti_nuke_bunker
-		}
-		set_building_level = {
-			type = anti_nuke_bunker
-			level = anb_level
-			instant_build = yes
+			remove_building = {
+				type = construction_site
+				level = building_level
+			}
+			set_building_level = {
+				type = construction_site
+				level = building_level
+				instant_build = yes
+			}
 		}
 	}
 }
-#construction sites are not really buildings - they ignore damage
-restore_construction_site = {
+#add radiation poisoning
+call_radiation_poisoning = {
 	var:target_state = {
-		set_temp_variable = {
-			building_level = building_level@construction_site
+		hidden_effect = {
+			add_dynamic_modifier = {
+				modifier = radiation_poisoning
+			}
 		}
-		remove_building = {
-			type = construction_site
-			level = building_level
+		set_temp_variable_to_random = {
+			var = tradiation
+			min = 800
+			max = 200000
 		}
-		set_building_level = {
-			type = construction_site
-			level = building_level
-			instant_build = yes
+		add_to_variable = {
+			radiation_value = tradiation
+			tooltip = add_radiation_value_tt
 		}
 	}
 }

@@ -1,11 +1,11 @@
 types = {
 
 	nuclear_strike = {
-		days_to_prepare = 10
+		days_to_prepare = 5
 
 		category = nuclear_raids
 
-		command_power = 20 # command power allocation cost
+		command_power = 5 # command power allocation cost
 		ai_will_do = {
 			base = 1
 			modifier = {
@@ -147,27 +147,7 @@ types = {
 					}
 				}
 				victim_effects = {
-					#set_temp_variable = {
-					#	damage_multiplier = 2
-					#}
-					damage_units_by_strike = yes
-					nuke_anb = yes
-					nuke_population = yes
-					var:target_state = {
-						if = {
-							limit = {
-								NOT = {
-									has_dynamic_modifier = radiation_poisoning
-								}
-							}
-							add_dynamic_modifier = {
-								modifier = radiation_poisoning
-							}
-						}
-						add_to_variable = {
-							radiation_value = 200
-						}
-					}
+
 				}
 			}
 			limited_success = {
@@ -183,27 +163,22 @@ types = {
 					#	damage_multiplier = 2
 					#}
 					damage_units_by_strike = yes
-					nuke_anb = yes
 					nuke_population = yes
+					call_radiation_poisoning = yes
+					#restore_construction_site (see radiation.txt on_actions, nuke destroys buildings)
+					#nuke_anb (see radiation.txt on_actions, nuke destroys buildings)
 					var:target_state = {
-						if = {
-							limit = {
-								NOT = {
-									has_dynamic_modifier = radiation_poisoning
-								}
-							}
-							add_dynamic_modifier = {
-								modifier = radiation_poisoning
-							}
+						#for anti_nuke_bunker damage
+						set_variable = {
+							on_nuke_damage_multiplier = damage_multiplier
 						}
-						add_to_variable = {
-							radiation_value = 200
+						set_variable = {
+							before_strike_damaged_anb_lvl = damaged_building_level@anti_nuke_bunker
 						}
 					}
 					var:actor_country = {
-						custom_effect_tooltip = raid_nuclear_secondary_target_tt
 						launch_nuke = {
-							state = var:ROOT.target_state
+							province = var:ROOT.target_province #optional use either province or state
 							use_nuke = no
 						}
 					}
@@ -223,21 +198,14 @@ types = {
 					#	damage_multiplier = 2
 					#}
 					damage_units_by_strike = yes
-					nuke_anb = yes
 					nuke_population = yes
+					call_radiation_poisoning = yes
+					#restore_construction_site (see radiation.txt on_actions, nuke destroys buildings)
+					#nuke_anb (see radiation.txt on_actions, nuke destroys buildings)
 					var:target_state = {
-						if = {
-							limit = {
-								NOT = {
-									has_dynamic_modifier = radiation_poisoning
-								}
-							}
-							add_dynamic_modifier = {
-								modifier = radiation_poisoning
-							}
-						}
-						add_to_variable = {
-							radiation_value = 200
+						#for anti_nuke_bunker damage
+						set_variable = {
+							on_nuke_damage_multiplier = damage_multiplier
 						}
 					}
 					var:actor_country = {
@@ -258,30 +226,22 @@ types = {
 					#	damage_multiplier = 2
 					#}
 					damage_units_by_strike = yes
-					nuke_anb = yes
 					nuke_population = yes
+					call_radiation_poisoning = yes
+					#restore_construction_site (see radiation.txt on_actions, nuke destroys buildings)
+					#nuke_anb (see radiation.txt on_actions, nuke destroys buildings)
+					var:target_state = {
+						#for anti_nuke_bunker damage
+						set_variable = {
+							on_nuke_damage_multiplier = damage_multiplier
+						}
+					}
 					var:actor_country = {
 						launch_nuke = {
 							province = var:ROOT.target_province #optional use either province or state
 							use_nuke = no
 						}
 					}
-					var:target_state = {
-						if = {
-							limit = {
-								NOT = {
-									has_dynamic_modifier = radiation_poisoning
-								}
-							}
-							add_dynamic_modifier = {
-								modifier = radiation_poisoning
-							}
-						}
-						add_to_variable = {
-							radiation_value = 200
-						}
-					}
-					
 				}
 			}
 		}

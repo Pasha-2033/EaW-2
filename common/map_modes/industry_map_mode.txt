@@ -6,9 +6,9 @@ scripted_map_modes = {
 				if = {
 					limit = {
 						OR = {
-							is_ally_with = FROM.owner
+							is_ally_with = FROM.controller
 							intel_level_over = {
-								target = FROM.owner
+								target = FROM.controller
 								civilian_intel > 0.75
 							}
 						}

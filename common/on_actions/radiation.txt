@@ -2,9 +2,115 @@ on_actions = {
 	on_daily_VES = {
 		effect = {
 			every_state = {
-				add_to_variable = {
-					radiation_value = mtth:radiation_delta
+				set_variable = {
+					radiation_delta = {
+						#initial value
+						value = radiation_value
+						#radiation decay
+						root = 3
+						multiply = {
+							value = 1
+							#anti nuke bunkers will try to remove radiation
+							add = modifier@radiation_cleanup
+							#radiation corruction can increase radiation polution
+							subtract = {
+								value = modifier@radiation_corruption
+								max = 0
+							}
+							max = 0
+						}
+						multiply = -1
+						#extra radiation pollution (for example, nuclear plant meltdown)
+						subtract = {
+							value = modifier@radiation_pollution
+							max = 0
+						}
+					}
 				}
+				add_to_variable = {
+					radiation_value = radiation_delta
+				}
+				if = {
+					limit = {
+						check_variable = {
+							radiation_value < constant:radiation.lvl.normal
+						}
+						check_variable = {
+							radiation_delta < 0
+						}
+					}
+					set_variable = {
+						radiation_delta = 0
+					}
+				}
+				if = {
+					limit = {
+						check_variable = {
+							radiation_value < 5
+						}
+					}
+					set_variable = {
+						radiation_value = 5
+					}
+				}
+			}
+		}
+	}
+	#nuke mechanics, THIS(ROOT) - country-nukker, FROM - is nuked state
+	on_nuke_drop = {
+		effect = {
+			FROM = {
+				#construction sites are not really buildings - they ignore damage
+				set_temp_variable = {
+					building_level = building_level@construction_site
+				}
+				remove_building = {
+					type = construction_site
+					level = building_level
+				}
+				set_building_level = {
+					type = construction_site
+					level = building_level
+					instant_build = yes
+				}
+				#anti_nuke_bunker damage
+				set_temp_variable = {
+					building_level = building_level@anti_nuke_bunker
+				}
+				set_temp_variable = {
+					damaged_lvl = {
+						value = before_strike_damaged_anb_lvl?0
+						add = {
+							value = random #0-1
+							multiply = on_nuke_damage_multiplier?1
+							multiply = {
+								value = ROOT.modifier@nuke_anb_destruction_factor
+								add = 1
+							}
+						}
+					}
+				}
+				remove_building = {
+					type = anti_nuke_bunker
+					level = building_level
+				}
+				set_building_level = {
+					type = anti_nuke_bunker
+					level = building_level
+					instant_build = yes
+				}
+				meta_effect = { #damage_building does not accept variable, only static value
+					text = {
+						damage_building = {
+							type = anti_nuke_bunker
+							damage = [LVL]
+						}
+					}
+					LVL = "[?damaged_lvl]"
+				}
+				#end of calculations
+				clear_variable = on_nuke_damage_multiplier
+				clear_variable = before_strike_damaged_anb_lvl
 			}
 		}
 	}

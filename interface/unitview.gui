@@ -473,6 +473,20 @@ guiTypes = {
 		}
 
 		iconType = {
+			name = "pending_leader_icon"
+			position = {x=9 y=32}
+			quadTextureSprite ="GFX_leader_unknown"
+			scale = 0.15
+		}
+		
+		iconType = {
+			name = "leader_coming"
+			spriteType = "GFX_opinion_arrow_right"
+			position = { x=22 y=32 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
 			name = "leader_portrait_frame"
 			position = {x=5 y=27}
 			quadTextureSprite ="GFX_unit_leader_portrait_frame_badge"
@@ -1604,6 +1618,14 @@ guiTypes = {
 			spriteType = "GFX_unit_infantry_icon_medium"
 			position = { x=89 y=3 }
 			scale = 0.7
+		}
+
+		iconType = {
+			name = "recall_volunteers_indicator"
+			spriteType = "GFX_decision_timer_icon_strip"
+			position = {x = 415 y = -5}
+			scale = 1
+			frame = 1
 		}
 
 		iconType = {

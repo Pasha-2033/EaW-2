@@ -1,0 +1,12 @@
+scripted_gui = {
+	radiation_assay = {
+		context_type = selected_state_context
+		parent_window_token = selected_state_view
+		window_name = "state_radiation_container"
+		visible = {
+			ROOT = {
+				has_tech = radioactivity_activity
+			}
+		}
+	}
+}
