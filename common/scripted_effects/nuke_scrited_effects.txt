@@ -104,10 +104,10 @@ call_radiation_poisoning = {
 				modifier = radiation_poisoning
 			}
 		}
-		set_temp_variable_to_random = {
+		set_variable_to_random = {
 			var = tradiation
-			min = 800
-			max = 200000
+			min = 50
+			max = 500
 		}
 		add_to_variable = {
 			radiation_value = tradiation

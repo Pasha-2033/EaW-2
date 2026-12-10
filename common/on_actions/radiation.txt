@@ -27,6 +27,30 @@ on_actions = {
 						}
 					}
 				}
+				if = {
+					limit = {
+						owner = {
+							divisions_in_state = {
+								unit = CBRN_unit
+								size > 0
+								state = PREV
+							}
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								radiation_delta < 0
+							}
+						}
+						multiply_variable = {
+							radiation_delta = 2
+						}
+					}
+					subtract_from_variable = {
+						radiation_delta = 3
+					}
+				}
 				add_to_variable = {
 					radiation_value = radiation_delta
 				}

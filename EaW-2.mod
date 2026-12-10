@@ -60,6 +60,6 @@ tags={
 	"Events"
 	"Map"
 }
-supported_version="1.19.*"
+supported_version="1.20.*"
 picture="thumbnail.png"
 path="mod/EaW-2/"
