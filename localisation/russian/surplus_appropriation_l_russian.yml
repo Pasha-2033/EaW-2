@@ -14,7 +14,7 @@ surplus_appropriation_w_tt: "Значение приоритета снабже�
 surplus_appropriation_w_tt_delayed: "Приоритет снабжения определяет не только максимум доступной еды для категории, но и сколько она будет стремиться взять.\n§YЭто значит, что при нехватке еды, реальная обеспеченность при высоком приоритете окажется ниже, чем при низком.§!"
 surplus_appropriation_v_tt: "Значение реального снабжения"
 surplus_appropriation_v_tt_delayed: "Несмотря на то, что мы задаем опреденный приоритет снабжения, существуют ситуации, когда ресурса не хватает и достичь нужного обеспечения просто невозможно."
-food_balance_value: "На складах: [?food_storage_value]([?food_storage_change|=+])"
+food_balance_value: "На складах: [?food_storage_value]/[?current_special_resources_capacity] ([?food_storage_change|=+])"
 food_balance_tt_delayed: "На наши склады поступает [?modifier@food_gain|+] еды из других источников"
 civil_food_consumption_value: "Потребление гражданскими: [?consumers^0]"
 civil_food_consumption_tt_delayed: "Базовое значение: [?super_raw_consumers^0]\nМодификация потребления: [?modifier@civil_consumption_factor|%-=0]\nМинимальное применяемое изменение: §Y-100%§!"

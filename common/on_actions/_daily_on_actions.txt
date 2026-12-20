@@ -1,8 +1,10 @@
 on_actions = {
 	on_daily = {
 		effect = {
+			set_warehouse_variables = yes
 			calc_all_resources = yes
 			calc_all_nuclear_resources = yes
+			clamp_resource_stockpile = yes
 			set_resource_industry_power = yes #for faction triggers
 			set_resource_base_power = yes #for faction triggers
 			#DELETE THIS SHIT IF OTHER VARIANT AVAILABLE

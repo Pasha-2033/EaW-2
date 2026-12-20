@@ -78,10 +78,6 @@ synthetic_refinery_instance_desc_tt: "Нефтеперерабатывающий
 unknown_building_resources_tt: "???"
 
 effectiveness_tt: "Номинальная мощность"
-sub_10_tt: "Уменьшить номинальную мощность на §Y10%§!"
-sub_5_tt: "Уменьшить номинальную мощность на §Y5%§!"
-add_5_tt: "Увеличить номинальную мощность на §Y5%§!"
-add_10_tt: "Увеличить номинальную мощность на §Y10%§!"
 
 nuclear_reactor_exploratory_consumption_tt: "£resources_strip|13 [?modifier@nuclear_reactor_exploratory_fuel_primary_consumption]"
 reactor_thermonuclear_fuel_outcome_tt: "£resources_strip|15 [?modifier@nuclear_reactor_exploratory_fuel_thermonuclear_outcome]"
@@ -149,3 +145,45 @@ state_coal_value: "[?state_coal_consumption|0]"
 coal_state_stats_tt: "[coal_text_tt]"
 state_coal_value_tt: "Всего [?state_coal_consumption|Y2]\n§YАлюминиевое предприятие§!: [?state_aluminium_plant_impact|2]\n§YСталелитейное предприятие§!: [?state_steel_plant_impact|2]\n§YВольфрамовое предприятие§!: [?state_tungsten_plant_impact|2]\n§YХромовое предприятие§!: [?state_chromium_plant_impact|2]\n§YНефтеперерабатывающий завод§!: [?state_synthetic_refinery_impact|2]"
 state_coal_no_intel: "У нас нет данных по потреблению угля промышленностью в этом регионе"
+
+iron_stored_good: "[?iron_stored|0+]"
+iron_stored_bad: "§Y[?iron_stored|0]§!\n(§Y-[?iron_required|0]§!)"
+bauxite_stored_good: "[?bauxite_stored|0+]"
+bauxite_stored_bad: "§Y[?bauxite_stored|0]§!\n(§Y-[?bauxite_required|0]§!)"
+scheelitis_stored_good: "[?scheelitis_stored|0+]"
+scheelitis_stored_bad: "§Y[?scheelitis_stored|0]§!\n(§Y-[?scheelitis_required|0]§!)"
+chromite_stored_good: "[?chromite_stored|0+]"
+chromite_stored_bad: "§Y[?chromite_stored|0]§!\n(§Y-[?chromite_required|0]§!)"
+
+steel_stored_good: "[?steel_stored|0+]"
+steel_stored_bad: "§Y[?steel_stored|0]§!\n(§Y-[?steel_required|0]§!)"
+aluminium_stored_good: "[?aluminium_stored|0+]"
+aluminium_stored_bad: "§Y[?aluminium_stored|0]§!\n(§Y-[?aluminium_required|0]§!)"
+tungsten_stored_good: "[?tungsten_stored|0+]"
+tungsten_stored_bad: "§Y[?tungsten_stored|0]§!\n(§Y-[?tungsten_required|0]§!)"
+chromium_stored_good: "[?chromite_stored|0+]"
+chromium_stored_bad: "§Y[?chromite_stored|0]§!\n(§Y-[?chromite_required|0]§!)"
+
+oil_stored_good: "[?oil_stored|0+]"
+oil_stored_bad: "§Y[?oil_stored|0]§!\n(§Y-[?oil_required|0]§!)"
+rubber_stored_good: "[?rubber_stored|0+]"
+rubber_stored_bad: "§Y[?rubber_stored|0]§!\n(§Y-[?rubber_required|0]§!)"
+crystals_stored_good: "[?crystals_stored|0+]"
+crystals_stored_bad: "§Y[?crystals_stored|0]§!\n(§Y-[?crystals_required|0]§!)"
+
+nuclear_fuel_primary_stored_good: "[?nuclear_fuel_primary_stored|0+]"
+nuclear_fuel_primary_stored_bad: "§Y[?nuclear_fuel_primary_stored|0]§!\n(§Y-[?nuclear_fuel_primary_required|0]§!)"
+nuclear_fuel_secondary_stored_good: "[?nuclear_fuel_secondary_stored|0+]"
+nuclear_fuel_secondary_stored_bad: "§Y[?nuclear_fuel_secondary_stored|0]§!\n(§Y-[?nuclear_fuel_secondary_required|0]§!)"
+thermonuclear_fuel_stored_good: "[?thermonuclear_fuel_stored|0+]"
+thermonuclear_fuel_stored_bad: "§Y[?thermonuclear_fuel_stored|0]§!\n(§Y-[?thermonuclear_fuel_required|0]§!)"
+coal_stored_good: "[?coal_stored|0+]"
+coal_stored_bad: "§Y[?coal_stored|0]§!\n(§Y-[?coal_required|0]§!)"
+
+
+SP_REQUIREMENTS: "Спецпроекты"
+INDUSTRY_REQUIREMENTS: "ВПК"
+WAREHOUSE: "Накоплено"
+
+
+select_resource_text: "£resources_strip|[?resource_frame_@ROOT]"

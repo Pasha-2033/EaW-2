@@ -202,18 +202,23 @@ guiTypes = {
 				name ="resources_bg"
 				spriteType = "GFX_trade_resource_bg"
 			}
-			iconType = {
-				name ="second_resources_bg"
-				spriteType = "GFX_trade_resource_bg"
-				position = { x = 0 y = 195 }
-			}
 
 			instantTextboxType = {
 				name = "produced_title"
 				position = { x=12 y=38 }
 				font = "hoi_16mbs"
 				text = "TRADEVIEW_RES_PRODUCED"
-				maxWidth = 78
+				maxWidth = 80
+				maxHeight = 18
+				format = left
+				#alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "produced_title_2"
+				position = { x=12 y=264 }
+				font = "hoi_16mbs"
+				text = "TRADEVIEW_RES_PRODUCED"
+				maxWidth = 80
 				maxHeight = 18
 				format = left
 				#alwaystransparent = yes
@@ -224,7 +229,17 @@ guiTypes = {
 				position = { x=12 y=58 }
 				font = "hoi_16mbs"
 				text = "TRADEVIEW_RES_IMPORTED"
-				maxWidth = 78
+				maxWidth = 80
+				maxHeight = 18
+				format = left
+				#alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "imported_title_2"
+				position = { x=12 y=284 }
+				font = "hoi_16mbs"
+				text = "TRADEVIEW_RES_IMPORTED"
+				maxWidth = 80
 				maxHeight = 18
 				format = left
 				#alwaystransparent = yes
@@ -235,7 +250,17 @@ guiTypes = {
 				position = { x=12 y=78 }
 				font = "hoi_16mbs"
 				text = "TRADEVIEW_RES_EXPORTED"
-				maxWidth = 78
+				maxWidth = 80
+				maxHeight = 18
+				format = left
+				#alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "exported_title_2"
+				position = { x=12 y=304 }
+				font = "hoi_16mbs"
+				text = "TRADEVIEW_RES_EXPORTED"
+				maxWidth = 80
 				maxHeight = 18
 				format = left
 				#alwaystransparent = yes
@@ -245,8 +270,60 @@ guiTypes = {
 				name = "needed_title"
 				position = { x=12 y=98 }
 				font = "hoi_16mbs"
-				text = "TRADEVIEW_RES_PRODUCTION"
-				maxWidth = 78
+				text = "SP_REQUIREMENTS"
+				maxWidth = 90
+				maxHeight = 18
+				format = left
+				#alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "needed_title_2"
+				position = { x=12 y=324	 }
+				font = "hoi_16mbs"
+				text = "SP_REQUIREMENTS"
+				maxWidth = 90
+				maxHeight = 18
+				format = left
+				#alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "prod_title"
+				position = { x=12 y=118 }
+				font = "hoi_16mbs"
+				text = "INDUSTRY_REQUIREMENTS"
+				maxWidth = 80
+				maxHeight = 18
+				format = left
+				#alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "prod_title_2"
+				position = { x=12 y=344 }
+				font = "hoi_16mbs"
+				text = "INDUSTRY_REQUIREMENTS"
+				maxWidth = 80
+				maxHeight = 18
+				format = left
+				#alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "stored_title"
+				position = { x=12 y=146 }
+				font = "hoi_16mbs"
+				text = "WAREHOUSE"
+				maxWidth = 80
+				maxHeight = 18
+				format = left
+				#alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "stored_title_2"
+				position = { x=12 y=387 }
+				font = "hoi_16mbs"
+				text = "WAREHOUSE"
+				maxWidth = 80
 				maxHeight = 18
 				format = left
 				#alwaystransparent = yes
@@ -256,7 +333,7 @@ guiTypes = {
 				name = "resources_grid"
 				position = { x = 95 y = 0 }
 				size = { width = 500 height = 100%% }
-				slotsize = { width = 69 height = 196 }
+				slotsize = { width = 69 height = 226 }
 				max_slots_horizontal = 8
 				add_horizontal = yes
 				format = "UPPER_LEFT"
@@ -266,27 +343,27 @@ guiTypes = {
 		iconType ={
 			name ="trade_divider"
 			spriteType = "GFX_trade_divider"
-			position = { x= 13 y = 553 }
+			position = { x= 13 y = 616 }
 			Orientation = "UPPER_LEFT"
 		}
 
 		iconType ={
 			name ="trade_filter_bg"
 			spriteType = "GFX_trade_filter_bg"
-			position = { x= 18 y = 561 }
+			position = { x= 18 y = 624 }
 			Orientation = "UPPER_LEFT"
 		}
 
 		buttonType = {
 			name = "sort_country"
-			position = {x=17 y=686}
+			position = {x=17 y=749}
 			quadTextureSprite ="GFX_trade_filter_btn_country"
 			clicksound = click_scroll
 		}
 
 		instantTextboxType = {
 			name = "name"
-				position = { x = 14 y = 693 }
+			position = { x = 14 y = 756 }
 			font = "hoi_16mbs"
 			text = "TRADE_SORT_COUNTRY"
 			maxWidth = 160
@@ -297,14 +374,14 @@ guiTypes = {
 
 		buttonType = {
 			name = "sort_export"
-			position = {x=257 y=686}
+			position = {x=257 y=749}
 			quadTextureSprite ="GFX_trade_filter_btn_export"
 			clicksound = click_scroll
 		}
 
 		instantTextboxType = {
 			name = "export_label"
-			position = { x = 265 y = 693 }
+			position = { x = 265 y = 756 }
 			font = "hoi_16mbs"
 			text = "TRADE_SORT_EXPORT"
 			maxWidth = 90
@@ -315,14 +392,14 @@ guiTypes = {
 
 		buttonType = {
 			name = "sort_request"
-			position = {x=355 y=686}
+			position = {x=355 y=749}
 			quadTextureSprite ="GFX_trade_filter_btn_delivered"
 			clicksound = click_scroll
 		}
 
 		instantTextboxType = {
 			name = "request_label"
-			position = { x = 358 y = 693 }
+			position = { x = 358 y = 756 }
 			font = "hoi_16mbs"
 			text = "TRADE_SORT_REQUEST"
 			maxWidth = 100
@@ -333,14 +410,14 @@ guiTypes = {
 
 		buttonType = {
 			name = "sort_convoys"
-			position = {x=459 y=686}
+			position = {x=459 y=749}
 			quadTextureSprite ="GFX_trade_filter_btn_convoy"
 			clicksound = click_scroll
 		}
 
 		instantTextboxType = {
 			name = "convoys_label"
-			position = { x=468 y=693 }
+			position = { x=468 y=756 }
 			font = "hoi_16mbs"
 			text = "TRADE_SORT_CONVOYS"
 			maxWidth = 66
@@ -351,7 +428,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "filters"
-			position = { x = 8 y = 522 }
+			position = { x = 8 y = 585 }
 			size = { width = 450 height = 50 }
 			verticalScrollbar = "right_vertical_slider"
 
@@ -366,7 +443,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "country_filters"
-			position = { x = 10 y = 564 }
+			position = { x = 10 y = 627 }
 			size = { width = 590 height = 50 }
 			verticalScrollbar = "right_vertical_slider"
 
@@ -383,7 +460,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "trade"
-			position = { x = 15 y = 713 }
+			position = { x = 15 y = 776 }
 			size = { width = 605 height = 100%% }
 			verticalScrollbar = "right_vertical_slider"
 			margin = {top = 1 bottom = 13 }
@@ -743,7 +820,7 @@ guiTypes = {
 		
 		buttonType = {
 			name = "cancel_imports"
-			position = { x= 20 y= 163 }
+			position = { x= 20 y= 198 }
 			quadTextureSprite ="GFX_cancel_import_button"
 			clicksound = click_default
 		}

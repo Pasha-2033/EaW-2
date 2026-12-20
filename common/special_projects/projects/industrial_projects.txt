@@ -467,7 +467,7 @@ sp_gas_liquefaction = {
 		sp_industry_major_political_interference
 	}
 }
-sp_aluminum_refining = {
+sp_aluminium_refining = {
 	specialization = specialization_industry
 	#icon = GFX_sp_land_flamethrower_tank ### Automatically hooked-in since the GFX ID matches the project ID.
 	project_tags = {
@@ -495,9 +495,9 @@ sp_aluminum_refining = {
 		}
 		country_effects = {
 			custom_override_tooltip = {
-				tooltip = tech_effect|sp_tech_aluminum_refining
+				tooltip = tech_effect|sp_tech_aluminium_refining
 				set_technology = {
-					sp_tech_aluminum_refining = 1
+					sp_tech_aluminium_refining = 1
 					popup = no
 				}
 			}

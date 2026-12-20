@@ -36,6 +36,23 @@ buildings = {
 		}
 	}
 
+	common_warehouse = {
+		icon_frame = 20
+		level_cap = {
+			state_max = 20
+			shares_slots = yes
+		}
+		base_cost = 100
+		infrastructure_construction_effect = yes
+
+		show_modifier = yes
+		country_modifiers = {
+			modifiers = {
+				common_warehouse_capacity = 1000
+			}
+		}
+	}
+
 	aluminium_plant = {
 		icon_frame = 20
 		level_cap = {

@@ -106,27 +106,9 @@ guiTypes = {
 					x = 310
 					y = 17
 				}
-				buttonType = {
-					name = "synthetic_refinery_sub_10"
-					quadTextureSprite ="GFX_closebutton"
-					buttonFont = "hoi_16mbs"
-					clicksound = click_close
-					pdx_tooltip_delayed = "sub_10_tt"
-				}
-				buttonType = {
-					name = "synthetic_refinery_sub_5"
-					position = {
-						x = 31
-						y = 0
-					}
-					quadTextureSprite ="GFX_closebutton"
-					buttonFont = "hoi_16mbs"
-					clicksound = click_close
-					pdx_tooltip_delayed = "sub_5_tt"
-				}
 				instantTextBoxType = {
 					name = "synthetic_refinery_effectiveness"
-					position = { x = 64 y = 7 }
+					position = { x = 100 y = -3 }
 					font = "hoi_20b"
 					text = "[?synthetic_refinery_max_power|%0]"
 					maxWidth = 51
@@ -134,28 +116,77 @@ guiTypes = {
 					fixedsize = yes
 					format = center
 					pdx_tooltip_delayed = "effectiveness_tt"
+					alwaystransparent = yes
+				}
+				containerWindowType = {
+					name = "track"
+					position = {
+						x = 15
+						y = 14
+					}
+					size = {
+						width = 210
+						height = 18
+					}
+					background = {
+						name = "background"
+						quadTextureSprite = "GFX_scroll_track_horisontal"
+					}
+				}
+				iconType = {
+					name = "syn_plant_power_progressbar"
+					position = {
+						x = 21
+						y = 19
+					}
+					spriteType = "GFX_plant_power_progressbar"
 				}
 				buttonType = {
-					name = "synthetic_refinery_add_5"
-					position = {
-						x = 115
-						y = 0
+					name = "syn_decrease"
+					quadTextureSprite = "GFX_scroll_left"
+					position = { 
+						x = -5 
+						y = 16 
 					}
-					quadTextureSprite ="GFX_closebutton"
-					buttonFont = "hoi_16mbs"
-					clicksound = click_close
-					pdx_tooltip_delayed = "add_5_tt"
 				}
 				buttonType = {
-					name = "synthetic_refinery_add_10"
-					position = {
-						x = 147
-						y = 0
+					name = "syn_increase"
+					quadTextureSprite = "GFX_scroll_right"
+					position = { 
+						x = 230
+						y = 16 
 					}
-					quadTextureSprite ="GFX_closebutton"
-					buttonFont = "hoi_16mbs"
-					clicksound = click_close
-					pdx_tooltip_delayed = "add_10_tt"
+				}
+				gridBoxType = {
+					name = "syn_power_slider_buttons_grid"
+					position = {
+						x = 20
+						y = 18
+					}
+					size = {
+						width = 100%%
+						height = 100%%
+					}
+					slotsize = {
+						width = 2
+						height = 10
+					}
+					format = "UPPER_LEFT"
+				}
+				containerWindowType = {
+					name = "syn_slider_container"
+					position = {
+						x = 12
+						y = 15
+					}
+					size = {
+						width = 200
+						height = 16
+					}
+					iconType = {
+						name = "syn_slider"
+						spriteType = "GFX_scroll_drager"
+					}
 				}
 			}
 		}
@@ -245,27 +276,9 @@ guiTypes = {
 				x = 310
 				y = 17
 			}
-			buttonType = {
-				name = "sub_10"
-				quadTextureSprite ="GFX_closebutton"
-				buttonFont = "hoi_16mbs"
-				clicksound = click_close
-				pdx_tooltip_delayed = "sub_10_tt"
-			}
-			buttonType = {
-				name = "sub_5"
-				position = {
-					x = 31
-					y = 0
-				}
-				quadTextureSprite ="GFX_closebutton"
-				buttonFont = "hoi_16mbs"
-				clicksound = click_close
-				pdx_tooltip_delayed = "sub_5_tt"
-			}
 			instantTextBoxType = {
 				name = "effectiveness"
-				position = { x = 64 y = 7 }
+				position = { x = 100 y = -3 }
 				font = "hoi_20b"
 				text = "[?plant_max_power^i|%0]"
 				maxWidth = 51
@@ -273,28 +286,80 @@ guiTypes = {
 				fixedsize = yes
 				format = center
 				pdx_tooltip_delayed = "effectiveness_tt"
+				alwaystransparent = yes
+			}
+
+
+
+			containerWindowType = {
+				name = "track"
+				position = {
+					x = 15
+					y = 14
+				}
+				size = {
+					width = 210
+					height = 18
+				}
+				background = {
+					name = "background"
+					quadTextureSprite = "GFX_scroll_track_horisontal"
+				}
+			}
+			iconType = {
+				name = "common_plant_power_progressbar"
+				position = {
+					x = 21
+					y = 19
+				}
+				spriteType = "GFX_plant_power_progressbar"
 			}
 			buttonType = {
-				name = "add_5"
-				position = {
-					x = 115
-					y = 0
+				name = "common_decrease"
+				quadTextureSprite = "GFX_scroll_left"
+				position = { 
+					x = -5 
+					y = 16 
 				}
-				quadTextureSprite ="GFX_closebutton"
-				buttonFont = "hoi_16mbs"
-				clicksound = click_close
-				pdx_tooltip_delayed = "add_5_tt"
 			}
 			buttonType = {
-				name = "add_10"
-				position = {
-					x = 147
-					y = 0
+				name = "common_increase"
+				quadTextureSprite = "GFX_scroll_right"
+				position = { 
+					x = 230
+					y = 16 
 				}
-				quadTextureSprite ="GFX_closebutton"
-				buttonFont = "hoi_16mbs"
-				clicksound = click_close
-				pdx_tooltip_delayed = "add_10_tt"
+			}
+			gridBoxType = {
+				name = "common_power_slider_buttons_grid"
+				position = {
+					x = 20
+					y = 18
+				}
+				size = {
+					width = 100%%
+					height = 100%%
+				}
+				slotsize = {
+					width = 2
+					height = 10
+				}
+				format = "UPPER_LEFT"
+			}
+			containerWindowType = {
+				name = "common_slider_container"
+				position = {
+					x = 12
+					y = 15
+				}
+				size = {
+					width = 200
+					height = 16
+				}
+				iconType = {
+					name = "common_slider"
+					spriteType = "GFX_scroll_drager"
+				}
 			}
 		}
 	}
@@ -674,6 +739,326 @@ guiTypes = {
 			maxHeight = 30
 			format = center
 			pdx_tooltip_delayed = "coal_state_stats_tt"
+		}
+	}
+	containerWindowType = {
+		name = "syn_power_slider_button_entry"
+		size = {
+			width = 2
+			height = 10
+		}
+		buttonType = {
+			name = "syn_power_slider_button"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+	}
+	containerWindowType = {
+		name = "common_power_slider_button_entry"
+		size = {
+			width = 2
+			height = 10
+		}
+		buttonType = {
+			name = "common_power_slider_button"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+	}
+	containerWindowType = {
+		name = "trade_and_warehouse"
+		position = {
+			x = 123
+			y = 272
+		}
+		instantTextboxType = {
+			name = "iron_storage"
+			font = "hoi_16mbs"
+			text = "[iron_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "bauxite_storage"
+			position = { x = 69 y = 0 }
+			font = "hoi_16mbs"
+			text = "[bauxite_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "scheelitis_storage"
+			position = { x = 138 y = 0 }
+			font = "hoi_16mbs"
+			text = "[scheelitis_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "chromite_storage"
+			position = { x = 207 y = 0 }
+			font = "hoi_16mbs"
+			text = "[chromite_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+
+		instantTextboxType = {
+			name = "steel_storage"
+			position = { x = 276 y = 0 }
+			font = "hoi_16mbs"
+			text = "[steel_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "aluminium_storage"
+			position = { x = 345 y = 0 }
+			font = "hoi_16mbs"
+			text = "[aluminium_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "tungsten_storage"
+			position = { x = 414 y = 0 }
+			font = "hoi_16mbs"
+			text = "[tungsten_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "chromium_storage"
+			position = { x = 483 y = 0 }
+			font = "hoi_16mbs"
+			text = "[chromium_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+
+		instantTextboxType = {
+			name = "oil_storage"
+			position = { x = 0 y = 240 }
+			font = "hoi_16mbs"
+			text = "[oil_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "rubber_storage"
+			position = { x = 69 y = 240 }
+			font = "hoi_16mbs"
+			text = "[rubber_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "crystals_storage"
+			position = { x = 138 y = 240 }
+			font = "hoi_16mbs"
+			text = "[crystals_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+
+		instantTextboxType = {
+			name = "nuclear_fuel_primary_storage"
+			position = { x = 276 y = 240 }
+			font = "hoi_16mbs"
+			text = "[nuclear_fuel_primary_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "nuclear_fuel_secondary_storage"
+			position = { x = 345 y = 240 }
+			font = "hoi_16mbs"
+			text = "[nuclear_fuel_secondary_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "thermonuclear_fuel_storage"
+			position = { x = 414 y = 240 }
+			font = "hoi_16mbs"
+			text = "[thermonuclear_fuel_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+		instantTextboxType = {
+			name = "coal_storage"
+			position = { x = 483 y = 240 }
+			font = "hoi_16mbs"
+			text = "[coal_stored_tt]"
+			maxWidth = 50
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
+		}
+	}
+	containerWindowType = {
+		name = "buy_resource_container"
+		size = {
+			width = 400
+			height = 250
+		}
+		position = { x = 92 y = 10 }
+		gridBoxType = {
+			name = "select_resource_grid"
+			position = {
+				x = 25
+				y = 15
+			}
+			slotsize = {
+				width = 42
+				height = 42
+			}
+			format = "UPPER_LEFT"
+			max_slots_horizontal = 8
+			add_horizontal = yes
+		}
+		buttonType = {
+			name = "input_0_button"
+			shortcut = "0"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_1_button"
+			shortcut = "1"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_2_button"
+			shortcut = "2"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_3_button"
+			shortcut = "3"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_4_button"
+			shortcut = "4"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_5_button"
+			shortcut = "5"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_6_button"
+			shortcut = "6"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_7_button"
+			shortcut = "7"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_8_button"
+			shortcut = "8"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_9_button"
+			shortcut = "9"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "input_backspace_button"
+			shortcut = "BACKSPACE"
+			quadTextureSprite = "GFX_slider_2px"
+		}
+		buttonType = {
+			name = "select_buy_resource_amount_button"
+			quadTextureSprite = "GFX_encyclopedia_country_selection_button"
+			text = "[?ROOT.buy_resource_amount_from_@THIS?0]"
+			font = "hoi_16mbs"
+			position = {
+				x = 48
+				y = 100
+			}
+		}
+		buttonType = {
+			name = "select_factories_resource_amount_button"
+			quadTextureSprite = "GFX_encyclopedia_country_selection_button"
+			text = "[?ROOT.buy_factories_amount_from_@THIS?0]"
+			font = "hoi_16mbs"
+			position = {
+				x = 71
+				y = 170
+			}
+		}
+		iconType = {
+			name = "industrial_complex_icon"
+			spriteType = "GFX_buildings_strip"
+			position = { 
+				x = 25
+				y = 173
+			}
+		}
+	}
+	containerWindowType = {
+		name = "select_resource_entry"
+		size = {
+			width = 42
+			height = 42
+		}
+		buttonType = {
+			name = "select_resource_button"
+			quadTextureSprite = "GFX_FOCUS_FILTER_ICON_BG"
+			text = "select_resource_text"
+			font = "hoi_18mbs"
+		}
+	}
+	containerWindowType = {
+		name = "sell_resource_container"
+		size = {
+			width = 500 
+			height = 500 
+		}
+		background = {
+			name = "background"		
+			quadTextureSprite ="GFX_tiled_plain_bg"
+		}
+		instantTextboxType = {
+			name = "resource"
+			position = { x = 100 y = 100 }
+			font = "hoi_16mbs"
+			text = "[?ROOT.buy_resource_amount_from_@THIS?0]"
+			maxWidth = 250
+			maxHeight = 28
+			format = right
+			pdx_tooltip_delayed = ""
 		}
 	}
 }

@@ -1,4 +1,9 @@
 scripted_gui = {
+	trade_and_warehouse = {
+		context_type = player_context
+		window_name = "trade_and_warehouse"
+		parent_window_name = "countrytradeview"
+	}
 	resource_activity = {
 		context_type = player_context
 		parent_window_name = "possible_constructions"
@@ -15,6 +20,18 @@ scripted_gui = {
 				entry_container = "resource_activity_building_container"
 				value = v
 				index = i
+			}
+			common_power_slider_buttons_grid = {
+				array = global.power_slider_array
+				change_scope = no
+				entry_container = "common_power_slider_button_entry"
+				index = common_power_value
+			}
+			syn_power_slider_buttons_grid = {
+				array = global.power_slider_array
+				change_scope = no
+				entry_container = "syn_power_slider_button_entry"
+				index = syn_power_value
 			}
 		}
 		triggers = {
@@ -36,61 +53,55 @@ scripted_gui = {
 			synthetic_refinery_coal_visible = {
 				has_tech = synth_oil_experiments
 			}
-			synthetic_refinery_sub_10_visible = {
+			syn_power_slider_button_visible = {
 				has_tech = synth_oil_experiments
 			}
-			synthetic_refinery_sub_5_visible = {
-				has_tech = synth_oil_experiments
-			}
-			synthetic_refinery_effectiveness_visible = {
-				has_tech = synth_oil_experiments
-			}
-			synthetic_refinery_add_5_visible = {
-				has_tech = synth_oil_experiments
-			}
-			synthetic_refinery_add_10_visible = {
-				has_tech = synth_oil_experiments
-			}
-			sub_10_click_enabled = {
+
+			common_decrease_click_enabled = {
 				check_variable = {
-					plant_max_power^i > 0.099
+					plant_max_power^i > 0
+				}
+				set_temp_variable = {
+					slider_x_pos = {
+						value = 200
+						multiply = plant_max_power^i
+					}
+				}
+				set_temp_variable = {
+					progress_frame = {
+						value = 100
+						multiply = plant_max_power^i
+					}
 				}
 			}
-			sub_5_click_enabled = {
+			common_increase_click_enabled = {
 				check_variable = {
-					plant_max_power^i > 0.049
+					plant_max_power^i < 1
 				}
 			}
-			add_5_click_enabled = {
+			syn_decrease_click_enabled = {
 				check_variable = {
-					plant_max_power^i < 0.951
+					synthetic_refinery_max_power > 0
+				}
+				set_temp_variable = {
+					syn_slider_x_pos = {
+						value = 200
+						multiply = synthetic_refinery_max_power
+					}
 				}
 			}
-			add_10_click_enabled = {
+			syn_increase_click_enabled = {
 				check_variable = {
-					plant_max_power^i < 0.901
+					synthetic_refinery_max_power < 1
+				}
+				set_temp_variable = {
+					syn_progress_frame = {
+						value = 100
+						multiply = synthetic_refinery_max_power
+					}
 				}
 			}
-			synthetic_refinery_sub_10_click_enabled = {
-				check_variable = {
-					synthetic_refinery_max_power > 0.099
-				}
-			}
-			synthetic_refinery_sub_5_click_enabled = {
-				check_variable = {
-					synthetic_refinery_max_power > 0.049
-				}
-			}
-			synthetic_refinery_add_5_click_enabled = {
-				check_variable = {
-					synthetic_refinery_max_power < 0.951
-				}
-			}
-			synthetic_refinery_add_10_click_enabled = {
-				check_variable = {
-					synthetic_refinery_max_power < 0.901
-				}
-			}
+
 			switch_visible = {
 				is_special_project_completed = sp:sp_nuclear_reactor_exploratory
 			}
@@ -104,46 +115,43 @@ scripted_gui = {
 			}
 		}
 		effects = {
-			sub_10_click = {
+			common_power_slider_button_click = {
+				set_variable = {
+					plant_max_power^i = {
+						value = common_power_value
+						divide = 100
+					}
+				}
+			}
+			common_decrease_click = {
 				subtract_from_variable = {
-					plant_max_power^i = 0.1
+					plant_max_power^i = 0.01
 				}
 			}
-			sub_5_click = {
+			common_increase_click = {
+				add_to_variable = {
+					plant_max_power^i = 0.01
+				}
+			}
+			syn_power_slider_button_click = {
+				set_variable = {
+					synthetic_refinery_max_power = {
+						value = syn_power_value
+						divide = 100
+					}
+				}
+			}
+			syn_decrease_click = {
 				subtract_from_variable = {
-					plant_max_power^i = 0.05
+					synthetic_refinery_max_power = 0.01
 				}
 			}
-			add_5_click = {
+			syn_increase_click = {
 				add_to_variable = {
-					plant_max_power^i = 0.05
+					synthetic_refinery_max_power = 0.01
 				}
 			}
-			add_10_click = {
-				add_to_variable = {
-					plant_max_power^i = 0.1
-				}
-			}
-			synthetic_refinery_sub_10_click = {
-				subtract_from_variable = {
-					synthetic_refinery_max_power = 0.1
-				}
-			}
-			synthetic_refinery_sub_5_click = {
-				subtract_from_variable = {
-					synthetic_refinery_max_power = 0.05
-				}
-			}
-			synthetic_refinery_add_5_click = {
-				add_to_variable = {
-					synthetic_refinery_max_power = 0.05
-				}
-			}
-			synthetic_refinery_add_10_click = {
-				add_to_variable = {
-					synthetic_refinery_max_power = 0.1
-				}
-			}
+
 			switch_click = {
 				set_variable = {
 					resource_activity_gui_frame = 1
@@ -161,6 +169,18 @@ scripted_gui = {
 		properties = {
 			building_icon = {
 				frame = v
+			}
+			common_slider = {
+				x = slider_x_pos
+			}
+			syn_slider = {
+				x = syn_slider_x_pos
+			}
+			common_plant_power_progressbar = {
+				frame = progress_frame
+			}
+			syn_plant_power_progressbar = {
+				frame = syn_progress_frame
 			}
 		}
 	}
@@ -226,6 +246,513 @@ scripted_gui = {
 		context_type = selected_state_context
 		window_name = "state_coal_stats"
 		parent_window_token = selected_state_view
-		
+	}
+	buy_resource = {
+		context_type = diplomacy_target_context
+		window_name = "buy_resource_container"
+		dynamic_lists = {
+			select_resource_grid = {
+				array = global.resource_tokens
+				change_scope = no
+				value = send_resource_token
+				index = send_resource_index
+				entry_container = "select_resource_entry"
+			}
+		}
+		triggers = {
+			select_resource_button_click_enabled = {
+				if = {
+					limit = {
+						check_variable = {
+							ROOT.buy_resource_token_from_@THIS = send_resource_token
+						}
+					}
+					set_temp_variable = {
+						send_resource_button_frame_@ROOT = 2
+					}
+				}
+				else = {
+					set_temp_variable = {
+						send_resource_button_frame_@ROOT = 1
+					}
+				}
+				set_temp_variable = {
+					resource_frame_@ROOT = {
+						value = 1
+						add = send_resource_index
+					}
+				}
+			}
+		}
+		effects = {
+			select_resource_button_click = {
+				if = {
+					limit = {
+						check_variable = {
+							ROOT.buy_resource_token_from_@THIS = send_resource_token
+						}
+					}
+					clear_variable = ROOT.buy_resource_token_from_@THIS
+				}
+				else = {
+					set_variable = {
+						ROOT.buy_resource_token_from_@THIS = send_resource_token
+					}
+				}
+			}
+			select_buy_resource_amount_button_click = {
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = redact_buy_amount
+						}
+						clr_country_flag = redact_buy_amount
+						set_variable = {
+							ROOT.buy_resource_amount_button_frame = 1
+						}
+					}
+					else = {
+						set_country_flag = redact_buy_amount
+						set_variable = {
+							ROOT.buy_resource_amount_button_frame = 2
+						}
+					}
+					clr_country_flag = redact_factory_amount
+					set_variable = {
+						ROOT.select_factories_amount_button_frame = 1
+					}
+				}
+			}
+			select_factories_resource_amount_button_click = {
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = redact_factory_amount
+						}
+						clr_country_flag = redact_factory_amount
+						set_variable = {
+							ROOT.select_factories_amount_button_frame = 1
+						}
+					}
+					else = {
+						set_country_flag = redact_factory_amount
+						set_variable = {
+							ROOT.select_factories_amount_button_frame = 2
+						}
+					}
+					clr_country_flag = redact_buy_amount
+					set_variable = {
+						ROOT.buy_resource_amount_button_frame = 1
+					}
+				}
+			}
+			input_0_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+				}
+			}
+			input_1_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 1
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 1
+					}
+				}
+			}
+			input_2_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 2
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 2
+					}
+				}
+			}
+			input_3_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 3
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 3
+					}
+				}
+			}
+			input_4_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 4
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 4
+					}
+				}
+			}
+			input_5_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 5
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 5
+					}
+				}
+			}
+			input_6_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 6
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 6
+					}
+				}
+			}
+			input_7_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 7
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 7
+					}
+				}
+			}
+			input_8_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 8
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 8
+					}
+				}
+			}
+			input_9_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_resource_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_resource_amount_from_@THIS = 9
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+						#prevent overflow
+						check_variable = {
+							ROOT.buy_factories_amount_from_@THIS < 99999999
+						}
+					}
+					multiply_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 10
+					}
+					add_to_variable = {
+						ROOT.buy_factories_amount_from_@THIS = 9
+					}
+				}
+			}
+			input_backspace_button_click = {
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_buy_amount
+						}
+					}
+					set_variable = {
+						ROOT.buy_resource_amount_from_@THIS = {
+							value = ROOT.buy_resource_amount_from_@THIS
+							divide = 10
+							subtract = {
+								value = ROOT.buy_resource_amount_from_@THIS
+								mod = 10
+								divide = 10
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_country_flag = redact_factory_amount
+						}
+					}
+					set_variable = {
+						ROOT.buy_factories_amount_from_@THIS = {
+							value = ROOT.buy_factories_amount_from_@THIS
+							divide = 10
+							subtract = {
+								value = ROOT.buy_factories_amount_from_@THIS
+								mod = 10
+								divide = 10
+							}
+						}
+					}
+				}
+			}
+		}
+		properties = {
+			select_resource_button = {
+				frame = send_resource_button_frame_@ROOT
+			}
+			select_buy_resource_amount_button = {
+				frame = ROOT.buy_resource_amount_button_frame
+			}
+			select_factories_resource_amount_button = {
+				frame = ROOT.select_factories_amount_button_frame
+			}
+		}
+	}
+	sell_resource = {
+		context_type = diplomacy_target_context
+		window_name = "sell_resource_container"
 	}
 }

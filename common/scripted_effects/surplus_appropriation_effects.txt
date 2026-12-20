@@ -184,6 +184,11 @@ calc_surplus_appropriation_real_values = {
 			}
 		}
 	}
+	clamp_variable = {
+		var = food_storage_value
+		min = 0
+		max = current_special_resources_capacity
+	}
 	update_sa_gui = yes
 }
 calc_surplus_appropriation_min_value = {

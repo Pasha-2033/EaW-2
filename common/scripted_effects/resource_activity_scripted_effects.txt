@@ -1,9 +1,110 @@
+set_warehouse_variables = {
+	set_variable = {
+		current_mineral_capacity = mtth:mineral_capacity
+	}
+	set_variable = {
+		current_metal_capacity = mtth:metal_capacity
+	}
+	set_variable = {
+		current_special_resources_capacity = mtth:special_resources_capacity
+	}
+	set_variable = {
+		current_rare_resources_capacity = mtth:rare_resources_capacity
+	}
+}
+clamp_resource_stockpile = {
+	#minerals (for metals)
+	clamp_variable = {
+		var = iron_stored
+		min = 0
+		max = current_mineral_capacity
+	}
+	clamp_variable = {
+		var = bauxite_stored
+		min = 0
+		max = current_mineral_capacity
+	}
+	clamp_variable = {
+		var = scheelitis_stored
+		min = 0
+		max = current_mineral_capacity
+	}
+	clamp_variable = {
+		var = chromite_stored
+		min = 0
+		max = current_mineral_capacity
+	}
+	#metals
+	clamp_variable = {
+		var = steel_stored
+		min = 0
+		max = current_metal_capacity
+	}
+	clamp_variable = {
+		var = aluminium_stored
+		min = 0
+		max = current_metal_capacity
+	}
+	clamp_variable = {
+		var = tungsten_stored
+		min = 0
+		max = current_metal_capacity
+	}
+	clamp_variable = {
+		var = chromium_stored
+		min = 0
+		max = current_metal_capacity
+	}
+	#special resources
+	clamp_variable = {
+		var = oil_stored
+		min = 0
+		max = current_special_resources_capacity
+	}
+	clamp_variable = {
+		var = rubber_stored
+		min = 0
+		max = current_special_resources_capacity
+	}
+	clamp_variable = {
+		var = crystals_stored
+		min = 0
+		max = current_special_resources_capacity
+	}
+	clamp_variable = {
+		var = food_storage_value
+		min = 0
+		max = current_special_resources_capacity
+	}
+	#rare and very powerful resources
+	clamp_variable = {
+		var = nuclear_fuel_primary_stored
+		min = 0
+		max = current_rare_resources_capacity
+	}
+	clamp_variable = {
+		var = nuclear_fuel_secondary_stored
+		min = 0
+		max = current_rare_resources_capacity
+	}
+	clamp_variable = {
+		var = thermonuclear_fuel_stored
+		min = 0
+		max = current_rare_resources_capacity
+	}
+	clamp_variable = {
+		var = coal_stored
+		min = 0
+		max = current_rare_resources_capacity
+	}
+}
 calc_coal_impact = {
 	#restore actual coal value
 	set_variable = {
 		industry_efficiency_by_coal = {
 			value = resource@coal
 			add = total_coal_by_all
+			subtract = coal_required
 		}
 	}
 	#total coal setup
@@ -125,6 +226,34 @@ calc_coal_impact = {
 		}
 	}
 	#calc industry efficiency (by coal)
+	if = {
+		limit = {
+			check_variable = {
+				industry_efficiency_by_coal < total_coal_by_all
+			}
+		}
+		set_variable = {
+			coal_required = {
+				value = total_coal_by_all
+				subtract = industry_efficiency_by_coal
+				min = coal_stored
+			}
+		}
+		add_to_variable = {
+			industry_efficiency_by_coal = coal_required
+		}
+		subtract_from_variable = {
+			coal_stored = coal_required
+		}
+	}
+	else = {
+		set_variable = {
+			coal_required = 0
+		}
+		add_to_variable = {
+			coal_stored = resource@coal
+		}
+	}
 	divide_variable = {
 		industry_efficiency_by_coal = total_coal_by_all
 	}
@@ -144,6 +273,14 @@ calc_resource_aluminium = {
 		resource_plant_efficiency^0 = {
 			value = resource@bauxite
 			add = resource_consumption^0
+			subtract = bauxite_required
+		}
+	}
+	set_temp_variable = {
+		delta_aluminium = {
+			value = resource@aluminium
+			add = resource_outcome^0
+			subtract = aluminium_required
 		}
 	}
 	#impact (important to call before mtth!)
@@ -164,6 +301,34 @@ calc_resource_aluminium = {
 			}
 		}
 		#effeciency
+		if = {
+			limit = {
+				check_variable = {
+					resource_plant_efficiency^0 < resource_consumption^0
+				}
+			}
+			set_variable = {
+				bauxite_required = {
+					value = resource_consumption^0
+					subtract = resource_plant_efficiency^0
+					min = bauxite_stored
+				}
+			}
+			add_to_variable = {
+				resource_plant_efficiency^0 = bauxite_required
+			}
+			subtract_from_variable = {
+				bauxite_stored = bauxite_required
+			}
+		}
+		else = {
+			set_variable = {
+				bauxite_required = 0
+			}
+			add_to_variable = {
+				bauxite_stored = resource@bauxite
+			}
+		}
 		divide_variable = {
 			resource_plant_efficiency^0 = resource_consumption^0
 		}
@@ -188,11 +353,98 @@ calc_resource_aluminium = {
 		}
 	}
 	else = {
+		if = {
+			limit = {
+				check_variable = {
+					resource_plant_efficiency^0 < 0
+				}
+			}
+			set_variable = {
+				bauxite_required = {
+					value = resource_plant_efficiency^0
+					multiply = -1
+					min = bauxite_stored
+				}
+			}
+			subtract_from_variable = {
+				bauxite_stored = bauxite_required
+			}
+		}
+		else = {
+			set_variable = {
+				bauxite_required = 0
+			}
+			add_to_variable = {
+				bauxite_stored = resource@bauxite
+			}
+		}
 		set_variable = {
 			resource_plant_efficiency^0 = 1
 		}
 		set_variable = {
 			resource_outcome^0 = 0
+		}
+	}
+	add_to_temp_variable = {
+		delta_aluminium = {
+			value = resource_outcome^0
+			multiply = -1
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				delta_aluminium < 0
+			}
+		}
+		set_variable = {
+			aluminium_required = {
+				value = delta_aluminium
+				multiply = -1
+				min = aluminium_stored
+			}
+		}
+		subtract_from_variable = {
+			aluminium_stored = aluminium_required
+		}
+	}
+	else = {
+		set_variable = {
+			aluminium_required = 0
+		}
+		add_to_variable = {
+			aluminium_stored = delta_aluminium
+		}
+	}
+	add_to_temp_variable = {
+		delta_aluminium = {
+			value = resource_outcome^0
+			multiply = -1
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				delta_aluminium < 0
+			}
+		}
+		set_variable = {
+			aluminium_required = {
+				value = delta_aluminium
+				multiply = -1
+				min = aluminium_stored
+			}
+		}
+		subtract_from_variable = {
+			aluminium_stored = aluminium_required
+		}
+	}
+	else = {
+		set_variable = {
+			aluminium_required = 0
+		}
+		add_to_variable = {
+			aluminium_stored = delta_aluminium
 		}
 	}
 }
@@ -202,6 +454,14 @@ calc_resource_steel = {
 		resource_plant_efficiency^1 = {
 			value = resource@iron
 			add = resource_consumption^1
+			subtract = iron_required
+		}
+	}
+	set_temp_variable = {
+		delta_steel = {
+			value = resource@steel
+			add = resource_outcome^1
+			subtract = steel_required
 		}
 	}
 	#impact (important to call before mtth!)
@@ -222,6 +482,34 @@ calc_resource_steel = {
 			}
 		}
 		#effeciency
+		if = {
+			limit = {
+				check_variable = {
+					resource_plant_efficiency^1 < resource_consumption^1
+				}
+			}
+			set_variable = {
+				iron_required = {
+					value = resource_consumption^1
+					subtract = resource_plant_efficiency^1
+					min = iron_stored
+				}
+			}
+			add_to_variable = {
+				resource_plant_efficiency^1 = iron_required
+			}
+			subtract_from_variable = {
+				iron_stored = iron_required
+			}
+		}
+		else = {
+			set_variable = {
+				iron_required = 0
+			}
+			add_to_variable = {
+				iron_stored = resource@iron
+			}
+		}
 		divide_variable = {
 			resource_plant_efficiency^1 = resource_consumption^1
 		}
@@ -246,11 +534,67 @@ calc_resource_steel = {
 		}
 	}
 	else = {
+		if = {
+			limit = {
+				check_variable = {
+					resource_plant_efficiency^1 < 0
+				}
+			}
+			set_variable = {
+				iron_required = {
+					value = resource_plant_efficiency^1
+					multiply = -1
+					min = iron_stored
+				}
+			}
+			subtract_from_variable = {
+				iron_stored = iron_required
+			}
+		}
+		else = {
+			set_variable = {
+				iron_required = 0
+			}
+			add_to_variable = {
+				iron_stored = resource@iron
+			}
+		}
 		set_variable = {
 			resource_plant_efficiency^1 = 1
 		}
 		set_variable = {
 			resource_outcome^1 = 0
+		}
+	}
+	add_to_temp_variable = {
+		delta_steel = {
+			value = resource_outcome^1
+			multiply = -1
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				delta_steel < 0
+			}
+		}
+		set_variable = {
+			steel_required = {
+				value = delta_steel
+				multiply = -1
+				min = steel_stored
+			}
+		}
+		subtract_from_variable = {
+			steel_stored = steel_required
+		}
+	}
+	else = {
+		set_variable = {
+			steel_required = 0
+		}
+		add_to_variable = {
+			steel_stored = delta_steel
 		}
 	}
 }
@@ -260,6 +604,14 @@ calc_resource_tungsten = {
 		resource_plant_efficiency^2 = {
 			value = resource@scheelitis
 			add = resource_consumption^2
+			subtract = scheelitis_required
+		}
+	}
+	set_temp_variable = {
+		delta_tungsten = {
+			value = resource@tungsten
+			add = resource_outcome^2
+			subtract = tungsten_required
 		}
 	}
 	#impact (important to call before mtth!)
@@ -280,6 +632,34 @@ calc_resource_tungsten = {
 			}
 		}
 		#effeciency
+		if = {
+			limit = {
+				check_variable = {
+					resource_plant_efficiency^2 < resource_consumption^2
+				}
+			}
+			set_variable = {
+				scheelitis_required = {
+					value = resource_consumption^2
+					subtract = resource_plant_efficiency^2
+					min = scheelitis_stored
+				}
+			}
+			add_to_variable = {
+				resource_plant_efficiency^2 = scheelitis_required
+			}
+			subtract_from_variable = {
+				scheelitis_stored = scheelitis_required
+			}
+		}
+		else = {
+			set_variable = {
+				scheelitis_required = 0
+			}
+			add_to_variable = {
+				scheelitis_stored = resource@scheelitis
+			}
+		}
 		divide_variable = {
 			resource_plant_efficiency^2 = resource_consumption^2
 		}
@@ -304,11 +684,67 @@ calc_resource_tungsten = {
 		}
 	}
 	else = {
+		if = {
+			limit = {
+				check_variable = {
+					resource_plant_efficiency^2 < 0
+				}
+			}
+			set_variable = {
+				scheelitis_required = {
+					value = resource_plant_efficiency^2
+					multiply = -1
+					min = scheelitis_stored
+				}
+			}
+			subtract_from_variable = {
+				scheelitis_stored = scheelitis_required
+			}
+		}
+		else = {
+			set_variable = {
+				scheelitis_required = 0
+			}
+			add_to_variable = {
+				scheelitis_stored = resource@scheelitis
+			}
+		}
 		set_variable = {
 			resource_plant_efficiency^2 = 1
 		}
 		set_variable = {
 			resource_outcome^2 = 0
+		}
+	}
+	add_to_temp_variable = {
+		delta_tungsten = {
+			value = resource_outcome^2
+			multiply = -1
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				delta_tungsten < 0
+			}
+		}
+		set_variable = {
+			tungsten_required = {
+				value = delta_tungsten
+				multiply = -1
+				min = tungsten_stored
+			}
+		}
+		subtract_from_variable = {
+			tungsten_stored = tungsten_required
+		}
+	}
+	else = {
+		set_variable = {
+			tungsten_required = 0
+		}
+		add_to_variable = {
+			tungsten_stored = delta_tungsten
 		}
 	}
 }
@@ -318,6 +754,14 @@ calc_resource_chromium = {
 		resource_plant_efficiency^3 = {
 			value = resource@chromite
 			add = resource_consumption^3
+			subtract = chromite_required
+		}
+	}
+	set_temp_variable = {
+		delta_chromium = {
+			value = resource@chromium
+			add = resource_outcome^3
+			subtract = chromium_required
 		}
 	}
 	#impact (important to call before mtth!)
@@ -338,6 +782,34 @@ calc_resource_chromium = {
 			}
 		}
 		#effeciency
+		if = {
+			limit = {
+				check_variable = {
+					resource_plant_efficiency^3 < resource_consumption^3
+				}
+			}
+			set_variable = {
+				chromite_required = {
+					value = resource_consumption^3
+					subtract = resource_plant_efficiency^3
+					min = chromite_stored
+				}
+			}
+			add_to_variable = {
+				resource_plant_efficiency^3 = chromite_required
+			}
+			subtract_from_variable = {
+				chromite_stored = chromite_required
+			}
+		}
+		else = {
+			set_variable = {
+				chromite_required = 0
+			}
+			add_to_variable = {
+				chromite_stored = resource@chromite
+			}
+		}
 		divide_variable = {
 			resource_plant_efficiency^3 = resource_consumption^3
 		}
@@ -362,11 +834,67 @@ calc_resource_chromium = {
 		}
 	}
 	else = {
+		if = {
+			limit = {
+				check_variable = {
+					resource_plant_efficiency^3 < 0
+				}
+			}
+			set_variable = {
+				chromite_required = {
+					value = resource_plant_efficiency^3
+					multiply = -1
+					min = chromite_stored
+				}
+			}
+			subtract_from_variable = {
+				chromite_stored = chromite_required
+			}
+		}
+		else = {
+			set_variable = {
+				chromite_required = 0
+			}
+			add_to_variable = {
+				chromite_stored = resource@chromite
+			}
+		}
 		set_variable = {
 			resource_plant_efficiency^3 = 1
 		}
 		set_variable = {
 			resource_outcome^3 = 0
+		}
+	}
+	add_to_temp_variable = {
+		delta_chromium = {
+			value = resource@chromium
+			add = resource_outcome^3
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				delta_chromium < 0
+			}
+		}
+		set_variable = {
+			chromium_required = {
+				value = delta_chromium
+				multiply = -1
+				min = chromium_stored
+			}
+		}
+		subtract_from_variable = {
+			chromium_stored = chromium_required
+		}
+	}
+	else = {
+		set_variable = {
+			chromium_required = 0
+		}
+		add_to_variable = {
+			chromium_stored = delta_chromium
 		}
 	}
 }
@@ -378,6 +906,14 @@ calc_resource_synthetic = {
 		synthetic_refinery_efficiency = {
 			value = resource@oil
 			add = synthetic_refinery_consumption
+			subtract = oil_required
+		}
+	}
+	set_temp_variable = {
+		delta_rubber = {
+			value = resource@rubber
+			add = rubber_outcome
+			subtract = rubber_required
 		}
 	}
 	#impact (important to call before mtth!)
@@ -398,6 +934,34 @@ calc_resource_synthetic = {
 			}
 		}
 		#effeciency
+		if = {
+			limit = {
+				check_variable = {
+					synthetic_refinery_efficiency < synthetic_refinery_consumption
+				}
+			}
+			set_variable = {
+				oil_required = {
+					value = synthetic_refinery_consumption
+					subtract = synthetic_refinery_efficiency
+					min = oil_stored
+				}
+			}
+			add_to_variable = {
+				synthetic_refinery_efficiency = oil_required
+			}
+			subtract_from_variable = {
+				oil_stored = oil_required
+			}
+		}
+		else = {
+			set_variable = {
+				oil_required = 0
+			}
+			add_to_variable = {
+				oil_stored = resource@oil
+			}
+		}
 		divide_variable = {
 			synthetic_refinery_efficiency = synthetic_refinery_consumption
 		}
@@ -428,6 +992,31 @@ calc_resource_synthetic = {
 		}
 	}
 	else = {
+		if = {
+			limit = {
+				check_variable = {
+					synthetic_refinery_efficiency < 0
+				}
+			}
+			set_variable = {
+				oil_required = {
+					value = synthetic_refinery_efficiency
+					multiply = -1
+					min = oil_stored
+				}
+			}
+			subtract_from_variable = {
+				oil_stored = oil_required
+			}
+		}
+		else = {
+			set_variable = {
+				oil_required = 0
+			}
+			add_to_variable = {
+				oil_stored = resource@oil
+			}
+		}
 		set_variable = {
 			synthetic_refinery_efficiency = 1
 		}
@@ -436,6 +1025,37 @@ calc_resource_synthetic = {
 		}
 		set_variable = {
 			rubber_outcome = 0
+		}
+	}
+	add_to_temp_variable = {
+		delta_rubber = {
+			value = resource@rubber
+			add = rubber_outcome
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				delta_rubber < 0
+			}
+		}
+		set_variable = {
+			rubber_required = {
+				value = delta_rubber
+				multiply = -1
+				min = rubber_stored
+			}
+		}
+		subtract_from_variable = {
+			rubber_stored = rubber_required
+		}
+	}
+	else = {
+		set_variable = {
+			rubber_required = 0
+		}
+		add_to_variable = {
+			rubber_stored = delta_rubber
 		}
 	}
 }
@@ -470,6 +1090,34 @@ calc_primary_reactor = {
 			}
 		}
 		#effeciency
+		if = {
+			limit = {
+				check_variable = {
+					reactor_primary_efficiency < primary_fuel_reactor_consumption
+				}
+			}
+			set_variable = {
+				nuclear_fuel_primary_required = {
+					value = primary_fuel_reactor_consumption
+					subtract = reactor_primary_efficiency
+					min = nuclear_fuel_primary_stored
+				}
+			}
+			add_to_variable = {
+				reactor_primary_efficiency = nuclear_fuel_primary_required
+			}
+			subtract_from_variable = {
+				nuclear_fuel_primary_stored = nuclear_fuel_primary_required
+			}
+		}
+		else = {
+			set_variable = {
+				nuclear_fuel_primary_required = 0
+			}
+			add_to_variable = {
+				nuclear_fuel_primary_stored = resource@nuclear_fuel_primary
+			}
+		}
 		divide_variable = {
 			reactor_primary_efficiency = primary_fuel_reactor_consumption
 		}
@@ -533,6 +1181,32 @@ calc_primary_reactor = {
 		}
 	}
 	else = {
+		#storage
+		if = {
+			limit = {
+				check_variable = {
+					reactor_primary_efficiency < 0
+				}
+			}
+			set_variable = {
+				nuclear_fuel_primary_required = {
+					value = reactor_primary_efficiency
+					multiply = -1
+					min = nuclear_fuel_primary_stored
+				}
+			}
+			subtract_from_variable = {
+				nuclear_fuel_primary_stored = nuclear_fuel_primary_required
+			}
+		}
+		else = {
+			set_variable = {
+				nuclear_fuel_primary_required = 0
+			}
+			add_to_variable = {
+				nuclear_fuel_primary_stored = resource@nuclear_fuel_primary
+			}
+		}
 		#fuel
 		set_variable = {
 			nuclear_fuel_primary_reactor = 0
@@ -581,6 +1255,34 @@ calc_secondary_reactor = {
 			}
 		}
 		#effeciency
+		if = {
+			limit = {
+				check_variable = {
+					reactor_heavy_water_efficiency < secondary_fuel_reactor_consumption
+				}
+			}
+			set_variable = {
+				nuclear_fuel_secondary_required = {
+					value = secondary_fuel_reactor_consumption
+					subtract = reactor_heavy_water_efficiency
+					min = nuclear_fuel_secondary_stored
+				}
+			}
+			add_to_variable = {
+				reactor_heavy_water_efficiency = nuclear_fuel_secondary_required
+			}
+			subtract_from_variable = {
+				nuclear_fuel_secondary_stored = nuclear_fuel_secondary_required
+			}
+		}
+		else = {
+			set_variable = {
+				nuclear_fuel_secondary_required = 0
+			}
+			add_to_variable = {
+				nuclear_fuel_secondary_stored = resource@nuclear_fuel_secondary
+			}
+		}
 		divide_variable = {
 			reactor_heavy_water_efficiency = secondary_fuel_reactor_consumption
 		}
@@ -637,6 +1339,33 @@ calc_secondary_reactor = {
 		}
 	}
 	else = {
+		#storage
+		if = {
+			limit = {
+				check_variable = {
+					reactor_heavy_water_efficiency < 0
+				}
+			}
+			set_variable = {
+				nuclear_fuel_secondary_required = {
+					value = reactor_heavy_water_efficiency
+					multiply = -1
+					min = nuclear_fuel_secondary_stored
+				}
+			}
+			subtract_from_variable = {
+				nuclear_fuel_secondary_stored = nuclear_fuel_secondary_required
+			}
+		}
+		else = {
+			set_variable = {
+				nuclear_fuel_secondary_required = 0
+			}
+			add_to_variable = {
+				nuclear_fuel_secondary_stored = resource@nuclear_fuel_secondary
+			}
+		}
+
 		set_variable = {
 			reactor_heavy_water_efficiency = 1
 		}
@@ -703,6 +1432,40 @@ calc_thermonuclear_reactor = {
 	}
 }
 
+calc_crystals = {
+	set_variable = {
+		crystals_required = {
+			value = resource@crystals
+			subtract = crystals_required
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				crystals_required < 0
+			}
+		}
+		set_variable = {
+			crystals_required = {
+				value = crystals_required
+				multiply = -1
+				min = crystals_stored
+			}
+		}
+		subtract_from_variable = {
+			crystals_stored = crystals_required
+		}
+	}
+	else = {
+		add_to_variable = {
+			crystals_stored = crystals_required
+		}
+		set_variable = {
+			crystals_required = 0
+		}
+	}
+}
+
 
 calc_all_resources = {
 	#NOTE: order is important!
@@ -712,6 +1475,8 @@ calc_all_resources = {
 	calc_resource_tungsten = yes
 	calc_resource_chromium = yes
 	calc_resource_synthetic = yes
+
+	calc_crystals = yes
 }
 calc_all_nuclear_resources = {
 	#NOTE: order is important!

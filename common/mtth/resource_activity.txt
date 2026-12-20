@@ -239,3 +239,191 @@ thermonuclear_reactor_total_thermonuke_outcome = {
 		factor = thermonuclear_reactor_total_impact
 	}
 }
+mineral_capacity = {
+	base = 0
+	modifier = {
+		add = constant:warehouse_base.basic_mineral_capacity
+	}
+	modifier = {
+		add = modifier@common_warehouse_capacity
+	}
+	modifier = {
+		add = modifer@minerals_warehouse_capacity
+	}
+}
+metal_capacity = {
+	base = 0
+	modifier = {
+		add = constant:warehouse_base.basic_metal_capacity
+	}
+	modifier = {
+		add = modifier@common_warehouse_capacity
+	}
+	modifier = {
+		add = modifer@metals_warehouse_capacity
+	}
+}
+special_resources_capacity = {
+	base = 0
+	modifier = {
+		add = constant:warehouse_base.basic_special_resources_capacity
+	}
+	modifier = {
+		add = modifier@common_warehouse_capacity
+	}
+	modifier = {
+		add = modifer@special_resources_warehouse_capacity
+	}
+}
+rare_resources_capacity = {
+	base = 0
+	modifier = {
+		add = constant:warehouse_base.basic_rare_resources_capacity
+	}
+	modifier = {
+		add = modifier@common_warehouse_capacity
+	}
+	modifier = {
+		add = modifer@rare_resources_warehouse_capacity
+	}
+}
+
+
+neg_iron_required = {
+	base = 0
+	modifier = {
+		add = iron_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_bauxite_required = {
+	base = 0
+	modifier = {
+		add = bauxite_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_scheelitis_required = {
+	base = 0
+	modifier = {
+		add = scheelitis_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_chromite_required = {
+	base = 0
+	modifier = {
+		add = chromite_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+
+neg_steel_required = {
+	base = 0
+	modifier = {
+		add = steel_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_aluminium_required = {
+	base = 0
+	modifier = {
+		add = aluminium_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_tungsten_required = {
+	base = 0
+	modifier = {
+		add = tungsten_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_chromium_required = {
+	base = 0
+	modifier = {
+		add = chromium_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+
+neg_oil_required = {
+	base = 0
+	modifier = {
+		add = oil_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_rubber_required = {
+	base = 0
+	modifier = {
+		add = rubber_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_crystals_required = {
+	base = 0
+	modifier = {
+		add = crystals_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+
+neg_nuclear_fuel_primary_required = {
+	base = 0
+	modifier = {
+		add = nuclear_fuel_primary_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_nuclear_fuel_secondary_required = {
+	base = 0
+	modifier = {
+		add = nuclear_fuel_secondary_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_thermonuclear_fuel_required = {
+	base = 0
+	modifier = {
+		add = thermonuclear_fuel_required
+	}
+	modifier = {
+		factor = -1
+	}
+}
+neg_coal_required = {
+	base = 0
+	modifier = {
+		add = coal_required
+	}
+	modifier = {
+		factor = -1
+	}
+}

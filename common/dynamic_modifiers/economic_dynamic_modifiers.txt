@@ -27,6 +27,28 @@ resource_activity_modifier = {
 	base_fuel_gain = fuel_outcome
 	country_resource_cost_oil = synthetic_refinery_consumption
 }
+#warehouses
+warehouse_activity = {
+	#minerals (for metals)
+	country_resource_cost_iron = mtth:neg_iron_required
+	country_resource_cost_bauxite = mtth:neg_bauxite_required
+	country_resource_cost_scheelitis = mtth:neg_scheelitis_required
+	country_resource_cost_chromite = mtth:neg_chromite_required
+	#metals
+	country_resource_cost_steel = mtth:neg_steel_required
+	country_resource_cost_aluminium = mtth:neg_aluminium_required
+	country_resource_cost_tungsten = mtth:neg_tungsten_required
+	country_resource_cost_chromium = mtth:neg_chromium_required
+	#special resources
+	country_resource_cost_oil = mtth:neg_oil_required
+	country_resource_cost_rubber = mtth:neg_rubber_required
+	country_resource_cost_crystals = mtth:neg_crystals_required
+	#rare and very powerful resources
+	country_resource_cost_nuclear_fuel_primary = mtth:neg_nuclear_fuel_primary_required
+	country_resource_cost_nuclear_fuel_secondary = mtth:neg_nuclear_fuel_secondary_required
+	country_resource_cost_thermonuclear_fuel = mtth:neg_thermonuclear_fuel_required
+	country_resource_cost_coal = mtth:neg_coal_required
+}
 #separated coal modifiers - better tooltips (same resource consumed) 
 aluminium_activity_coal = {
 	enable = { 

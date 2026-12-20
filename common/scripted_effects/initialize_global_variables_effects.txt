@@ -813,3 +813,30 @@ init_state_race = {
 
 	678	= { set_variable = { state_race = token:pony_race		} }
 }
+init_power_slider_array = {
+	resize_array = {
+		array = global.power_slider_array
+		size = 100
+	}
+}
+init_resource_array = {
+	add_to_array = { global.resource_tokens = token:iron					}
+	add_to_array = { global.resource_tokens = token:bauxite					}
+	add_to_array = { global.resource_tokens = token:scheelitis				}
+	add_to_array = { global.resource_tokens = token:chromite				}
+
+	add_to_array = { global.resource_tokens = token:steel					}
+	add_to_array = { global.resource_tokens = token:aluminium				}
+	add_to_array = { global.resource_tokens = token:tungsten				}
+	add_to_array = { global.resource_tokens = token:chromium				}
+
+	add_to_array = { global.resource_tokens = token:oil						}
+	add_to_array = { global.resource_tokens = token:rubber					}
+	add_to_array = { global.resource_tokens = token:crystals				}
+	add_to_array = { global.resource_tokens = token:food					}
+
+	add_to_array = { global.resource_tokens = token:nuclear_fuel_primary	}
+	add_to_array = { global.resource_tokens = token:nuclear_fuel_secondary	}
+	add_to_array = { global.resource_tokens = token:thermonuclear_fuel		}
+	add_to_array = { global.resource_tokens = token:coal					}
+}
