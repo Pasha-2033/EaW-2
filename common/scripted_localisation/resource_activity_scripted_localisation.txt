@@ -506,3 +506,425 @@ defined_text = {
 		localization_key = "coal_stored_good"
 	}
 }
+defined_text = {
+	name = "recieve_offer_offset_tt"
+	text = {
+		trigger = {
+			set_temp_variable = {
+				resource_frame = {
+					value = 1
+					add = ROOT.buy_resource_index_from_@THIS
+				}
+			}
+		}
+		localization_key = "[?resource_frame]"
+	}
+}
+defined_text = {
+	name = "trade_resource_type_text"
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 1
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_BAUXITE"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 2
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_SCHEELITIS"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 3
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_CHROMITE"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 4
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_STEEL"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 5
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_ALUMINIUM"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 6
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_TUNGSTEN"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 7
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_CHROMIUM"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 8
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_OIL"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 9
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_RUBBER"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 10
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_CRYSTALS"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 11
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_FOOD"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 12
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_NUCLEAR_FUEL_PRIMARY"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 13
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_NUCLEAR_FUEL_SECONDARY"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 14
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_THERMONUCLEAR_FUEL"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 15
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_COAL"
+	}
+
+	text = {
+		localization_key = "PRODUCTION_MATERIALS_IRON"
+	}
+}
+defined_text = {
+	name = "trade_resource_type_select_entry"
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 1
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_BAUXITE"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 2
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_SCHEELITIS"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 3
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_CHROMITE"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 4
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_STEEL"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 5
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_ALUMINIUM"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 6
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_TUNGSTEN"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 7
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_CHROMIUM"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 8
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_OIL"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 9
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_RUBBER"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 10
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_CRYSTALS"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 11
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_FOOD"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 12
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_NUCLEAR_FUEL_PRIMARY"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 13
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_NUCLEAR_FUEL_SECONDARY"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 14
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_THERMONUCLEAR_FUEL"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				send_resource_index = 15
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_COAL"
+	}
+
+	text = {
+		localization_key = "PRODUCTION_MATERIALS_IRON"
+	}
+}
+defined_text = {
+	name = "get_stored_trade_resource_if_visible"
+	text = {
+		trigger = {
+			OR = {
+				NOT = {
+					has_variable = ROOT.buy_resource_index_from_@THIS
+				}
+				if = {
+					limit = {
+						NOT = {
+							is_puppet_of = ROOT
+							#is_subject_of = ROOT
+						}
+					}
+					ROOT = {
+						intel_level_over = {
+							target = PREV
+							civilian_intel < 0.35
+						}
+					}
+				}
+				else = {
+					always = no
+				}
+			}
+		}
+		localization_key = ""
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 1
+			}
+		}
+		localization_key = "THIS_bauxite_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 2
+			}
+		}
+		localization_key = "THIS_scheelitis_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 3
+			}
+		}
+		localization_key = "THIS_chromite_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 4
+			}
+		}
+		localization_key = "THIS_steel_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 5
+			}
+		}
+		localization_key = "THIS_aluminium_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 6
+			}
+		}
+		localization_key = "THIS_tungsten_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 7
+			}
+		}
+		localization_key = "THIS_chromium_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 8
+			}
+		}
+		localization_key = "THIS_oil_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 9
+			}
+		}
+		localization_key = "THIS_rubber_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 10
+			}
+		}
+		localization_key = "THIS_crystals_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 11
+			}
+		}
+		localization_key = "THIS_food_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 12
+			}
+		}
+		localization_key = "THIS_nuclear_fuel_primary_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 13
+			}
+		}
+		localization_key = "THIS_nuclear_fuel_secondary_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 14
+			}
+		}
+		localization_key = "THIS_thermonuclear_fuel_stored"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				ROOT.buy_resource_index_from_@THIS = 15
+			}
+		}
+		localization_key = "THIS_coal_stored"
+	}
+
+	text = {
+		localization_key = "THIS_iron_stored"
+	}
+}

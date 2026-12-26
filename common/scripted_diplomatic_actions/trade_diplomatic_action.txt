@@ -13,14 +13,17 @@ scripted_diplomatic_actions = {
 			}
 		}
 		can_be_sent = {
-			has_variable = ROOT.buy_resource_token_from_@THIS
+			has_variable = ROOT.buy_resource_index_from_@THIS
+			check_variable = {
+				ROOT.buy_resource_amount_from_@THIS > 0
+			}
 		}
 		can_be_accepted = {
 			NOT = {
 				if = {
 					limit = {
 						check_variable = {
-							ROOT.buy_resource_token_from_@THIS = token:food
+							ROOT.buy_resource_index_from_@THIS = 11 #ingex of food
 						}
 					}
 					check_variable = {
@@ -34,7 +37,7 @@ scripted_diplomatic_actions = {
 								[R]_stored < ROOT.buy_resource_amount_from_@THIS
 							}
 						}
-						R = "[?ROOT.buy_resource_token_from_@THIS.GetTokenKey]"
+						R = "[?global.resource_tokens^ROOT.buy_resource_index_from_@THIS.GetTokenKey]"
 					}
 				} 
 			}
@@ -47,11 +50,276 @@ scripted_diplomatic_actions = {
 		receive_scripted_gui = sell_resource
 		icon = 1
 		complete_effect = {
+			#contract metainfo
+			if = {
+				limit = {
+					#if THIS has array with ROOT - it already has contract, prevent scope duplication (also iteration optimisation)
+					check_variable = {
+						sold_resource_amount@ROOT^num < 1
+					}
+				}
+				add_to_array = {
+					ROOT.bought_from = THIS
+				}
+				add_to_array = {
+					sold_to = ROOT
+				}
+			}
+
+
+			add_to_variable = {
+				ROOT.factories_by_trade = ROOT.buy_factories_amount_from_@THIS
+			}
+			add_to_variable = {
+				factories_from_trade = ROOT.buy_factories_amount_from_@THIS
+			}
+
+			add_offsite_building = {
+				type = industrial_complex
+				level = ROOT.buy_factories_amount_from_@THIS
+			}
+
+			#buyer
+			add_to_array = {
+				ROOT.contract_seller = THIS
+			}
+			add_to_array = {
+				ROOT.contract_seller_time = ROOT.buy_time_amount_from_@THIS
+			}
+			add_to_array = {
+				ROOT.contract_seller_type = ROOT.buy_resource_index_from_@THIS
+			}
+			add_to_array = {
+				ROOT.contract_seller_size = ROOT.buy_resource_amount_from_@THIS
+			}
+			add_to_array = {
+				ROOT.contract_seller_price = ROOT.buy_factories_amount_from_@THIS
+			}
+			add_to_array = {
+				ROOT.contract_seller_time_initial = ROOT.buy_time_amount_from_@THIS
+			}
+			#seller
+			add_to_array = {
+				contract_buyer = ROOT
+			}
+			add_to_array = {
+				contract_buyer_time = ROOT.buy_time_amount_from_@THIS
+			}
+			add_to_array = {
+				contract_buyer_type = ROOT.buy_resource_index_from_@THIS
+			}
+			add_to_array = {
+				contract_buyer_size = ROOT.buy_resource_amount_from_@THIS
+			}
+			add_to_array = {
+				contract_buyer_price = ROOT.buy_factories_amount_from_@THIS
+			}
+			add_to_array = {
+				contract_buyer_time_initial = ROOT.buy_time_amount_from_@THIS
+			}
+			#transfer resources
+			meta_effect = {
+				text = {
+					add_to_variable = {
+						ROOT.[R]_stored = ROOT.buy_resource_amount_from_@THIS
+					}
+					subtract_from_variable = {
+						[R]_stored = ROOT.buy_resource_amount_from_@THIS
+					}
+				}
+				R = "[?global.resource_tokens^ROOT.buy_resource_index_from_@THIS.GetTokenKey]"
+			}
+			#creating "price"
 			
+			#cleaning
+			clear_variable = ROOT.buy_resource_amount_from_@THIS
+			clear_variable = ROOT.buy_resource_index_from_@THIS
+			clear_variable = ROOT.buy_factories_amount_from_@THIS
+			clear_variable = ROOT.buy_time_amount_from_@THIS
+
+			clear_variable = ROOT.buy_resource_amount_button_frame
+			clear_variable = ROOT.select_factories_amount_button_frame
+			clear_variable = ROOT.select_time_amount_button_frame
+		}
+		reject_effect = {
+			#cleaning
+			clear_variable = ROOT.buy_resource_amount_from_@THIS
+			clear_variable = ROOT.buy_resource_index_from_@THIS
+			clear_variable = ROOT.buy_factories_amount_from_@THIS
+			clear_variable = ROOT.buy_time_amount_from_@THIS
+
+			clear_variable = ROOT.buy_resource_amount_button_frame
+			clear_variable = ROOT.select_factories_amount_button_frame
+			clear_variable = ROOT.select_time_amount_button_frame
+		}
+		reset_send_effect = {
+			#cleaning
+			clear_variable = ROOT.buy_resource_amount_from_@THIS
+			clear_variable = ROOT.buy_resource_index_from_@THIS
+			clear_variable = ROOT.buy_factories_amount_from_@THIS
+			clear_variable = ROOT.buy_time_amount_from_@THIS
+
+			clear_variable = ROOT.buy_resource_amount_button_frame
+			clear_variable = ROOT.select_factories_amount_button_frame
+			clear_variable = ROOT.select_time_amount_button_frame
 		}
 		ai_acceptance = {
-			condition = {
-				base = 100
+			offer_base_acceptance = {
+				base = 500
+			}
+			offer_trade_opinion = {
+				base = 0
+				modifier = {
+					add = ROOT.modifier@trade_opinion_factor
+				}
+				modifier = {
+					is_in_faction_with = ROOT
+					add = ROOT.modifier@faction_trade_opinion_factor
+				}
+				modifier = {
+					factor = 100
+				}
+			}
+			offer_opinion = {
+				base = 1
+				modifier = {
+					factor = opinion@ROOT
+				}
+			}
+		}
+		ai_desire = {
+			base = 50
+			iron_shortage = { # name is used for loc
+				base = 0
+				modifier = {
+					check_variable = {
+						resource@iron < 0
+					}
+					check_variable = {
+						resource_consumption^1 < 0
+					}
+					set_temp_variable = {
+						iron_desire = {
+							value = 1
+							subtract = {
+								value = resource@iron
+								divide = resource_consumption^1
+							}
+						}
+					}
+					add = iron_desire
+				}
+				modifier = {
+					factor = 100
+				}
+			}
+			bauxite_shortage = { # name is used for loc
+				base = 0
+				modifier = {
+					check_variable = {
+						resource@bauxite < 0
+					}
+					check_variable = {
+						resource_consumption^0 < 0
+					}
+					set_temp_variable = {
+						bauxite_desire = {
+							value = 1
+							subtract = {
+								value = resource@bauxite
+								divide = resource_consumption^0
+							}
+						}
+					}
+					add = bauxite_desire
+				}
+				modifier = {
+					factor = 100
+				}
+			}
+			scheelitis_shortage = { # name is used for loc
+				base = 0
+				modifier = {
+					check_variable = {
+						resource@scheelitis < 0
+					}
+					check_variable = {
+						resource_consumption^2 < 0
+					}
+					set_temp_variable = {
+						scheelitis_desire = {
+							value = 1
+							subtract = {
+								value = resource@scheelitis
+								divide = resource_consumption^2
+							}
+						}
+					}
+					add = scheelitis_desire
+				}
+				modifier = {
+					factor = 100
+				}
+			}
+			chromite_shortage = { # name is used for loc
+				base = 0
+				modifier = {
+					check_variable = {
+						resource@chromite < 0
+					}
+					check_variable = {
+						resource_consumption^3 < 0
+					}
+					set_temp_variable = {
+						chromite_desire = {
+							value = 1
+							subtract = {
+								value = resource@chromite
+								divide = resource_consumption^3
+							}
+						}
+					}
+					add = chromite_desire
+				}
+				modifier = {
+					factor = 100
+				}
+			}
+			synth_shortage = { # name is used for loc
+				base = 0
+				modifier = {
+					check_variable = {
+						resource@oil < 0
+					}
+					set_temp_varible = {
+						fuel_desire = {
+							value = 1
+							subtract = fuel_ratio
+						}
+					}
+					add = fuel_desire
+				}
+				modifier = {
+					check_variable = {
+						resource@rubber < 0
+					}
+					check_variable = {
+						synthetic_refinery_consumption < 0
+					}
+					set_temp_variable = {
+						rubber_desire = {
+							value = 1
+							subtract = {
+								value = resource@oil
+								divide = synthetic_refinery_consumption
+							}
+						}
+					}
+					add = rubber_desire
+				}
+				modifier = {
+					factor = 100
+				}
 			}
 		}
 	}

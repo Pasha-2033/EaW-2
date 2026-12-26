@@ -342,13 +342,13 @@ guiTypes = {
 			name = "possible_constructions"
 			position = { x = 433 y = 40 }
 			size = { width = 267 height = 100%% }
-			clipping = no
-
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
 			positionType = {
 				name = "minimized_offset"
 				position = { x = 420 y = 0 }
 			}
-			
+			margin = { top = 13 left = 13 bottom = 270   right = 25}
 			background = {
 				position = { x=0 y=0 }
 				name = "Construction_Background"
@@ -363,7 +363,7 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "possible_state_constructions"
-				position = { x = 2 y = 0 }
+				position = { x = -10 y = -10 }
 				size = { width = 267 height = 100% }
 				
 				background = {
@@ -404,7 +404,7 @@ guiTypes = {
 			
 			containerWindowType = {
 				name = "possible_shared_constructions"
-				position = { x = 2 y = 50 }
+				position = { x = -10 y = 40 }
 				size = { width = 267 height = 100% }
 				clipping = no
 			
@@ -447,7 +447,7 @@ guiTypes = {
 			
 			containerWindowType = {
 				name = "possible_province_constructions"
-				position = { x = 2 y = 100 }
+				position = { x = -10 y = 90 }
 				size = { width = 267 height = 100% }
 
 				background = {
@@ -488,7 +488,7 @@ guiTypes = {
 			
 			containerWindowType = {
 				name = "possible_facility_constructions"
-				position = { x = 2 y = 150 }
+				position = { x = -10 y = 140 }
 				size = { width = 267 height = 100% }
 			
 				background = {

@@ -37,9 +37,9 @@ buildings = {
 	}
 
 	common_warehouse = {
-		icon_frame = 20
+		icon_frame = 47
 		level_cap = {
-			state_max = 20
+			state_max = 10
 			shares_slots = yes
 		}
 		base_cost = 100
@@ -48,7 +48,71 @@ buildings = {
 		show_modifier = yes
 		country_modifiers = {
 			modifiers = {
-				common_warehouse_capacity = 1000
+				common_warehouse_capacity = 250
+			}
+		}
+	}
+	minerals_warehouse = {
+		icon_frame = 48
+		level_cap = {
+			state_max = 10
+			shares_slots = yes
+		}
+		base_cost = 100
+		infrastructure_construction_effect = yes
+
+		show_modifier = yes
+		country_modifiers = {
+			modifiers = {
+				minerals_warehouse_capacity = 750
+			}
+		}
+	}
+	metals_warehouse = {
+		icon_frame = 49
+		level_cap = {
+			state_max = 10
+			shares_slots = yes
+		}
+		base_cost = 100
+		infrastructure_construction_effect = yes
+
+		show_modifier = yes
+		country_modifiers = {
+			modifiers = {
+				metals_warehouse_capacity = 750
+			}
+		}
+	}
+	special_resources_warehouse = {
+		icon_frame = 50
+		level_cap = {
+			state_max = 10
+			shares_slots = yes
+		}
+		base_cost = 100
+		infrastructure_construction_effect = yes
+
+		show_modifier = yes
+		country_modifiers = {
+			modifiers = {
+				special_resources_warehouse_capacity = 750
+			}
+		}
+	}
+	rare_resources_warehouse = {
+		icon_frame = 51
+		level_cap = {
+			state_max = 10
+			shares_slots = yes
+		}
+		base_cost = 100
+		infrastructure_construction_effect = yes
+
+		show_modifier = yes
+		country_modifiers = {
+			modifiers = {
+				rare_resources_warehouse_capacity = 750
 			}
 		}
 	}

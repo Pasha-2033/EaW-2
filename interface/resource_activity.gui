@@ -6,7 +6,7 @@ guiTypes = {
 			height = 273
 		}
 		position = { 
-			x = -434
+			x = 0
 			y = -273
 		}
 		orientation = LOWER_LEFT
@@ -118,20 +118,13 @@ guiTypes = {
 					pdx_tooltip_delayed = "effectiveness_tt"
 					alwaystransparent = yes
 				}
-				containerWindowType = {
-					name = "track"
+				iconType = {
+					name = "syn_plant_progressbar_bg"
 					position = {
 						x = 15
 						y = 14
 					}
-					size = {
-						width = 210
-						height = 18
-					}
-					background = {
-						name = "background"
-						quadTextureSprite = "GFX_scroll_track_horisontal"
-					}
+					spriteType = "GFX_scroll_track_horisontal_210x18"
 				}
 				iconType = {
 					name = "syn_plant_power_progressbar"
@@ -370,7 +363,7 @@ guiTypes = {
 			height = 273
 		}
 		position = { 
-			x = -434
+			x = 0
 			y = -273
 		}
 		orientation = LOWER_LEFT
@@ -776,7 +769,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "mineral_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "bauxite_storage"
@@ -786,7 +779,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "mineral_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "scheelitis_storage"
@@ -796,7 +789,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "mineral_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "chromite_storage"
@@ -806,7 +799,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "mineral_storage_max_tt"
 		}
 
 		instantTextboxType = {
@@ -817,7 +810,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "metal_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "aluminium_storage"
@@ -827,7 +820,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "metal_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "tungsten_storage"
@@ -837,7 +830,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "metal_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "chromium_storage"
@@ -847,7 +840,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "metal_storage_max_tt"
 		}
 
 		instantTextboxType = {
@@ -858,7 +851,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "special_resources_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "rubber_storage"
@@ -868,7 +861,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "special_resources_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "crystals_storage"
@@ -878,7 +871,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "special_resources_storage_max_tt"
 		}
 
 		instantTextboxType = {
@@ -889,7 +882,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "rare_resources_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "nuclear_fuel_secondary_storage"
@@ -899,7 +892,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "rare_resources_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "thermonuclear_fuel_storage"
@@ -909,7 +902,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "rare_resources_storage_max_tt"
 		}
 		instantTextboxType = {
 			name = "coal_storage"
@@ -919,14 +912,14 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 28
 			format = right
-			pdx_tooltip_delayed = ""
+			pdx_tooltip = "rare_resources_storage_max_tt"
 		}
 	}
 	containerWindowType = {
 		name = "buy_resource_container"
 		size = {
 			width = 400
-			height = 250
+			height = 320
 		}
 		position = { x = 92 y = 10 }
 		gridBoxType = {
@@ -1001,12 +994,11 @@ guiTypes = {
 		buttonType = {
 			name = "select_buy_resource_amount_button"
 			quadTextureSprite = "GFX_encyclopedia_country_selection_button"
-			text = "[?ROOT.buy_resource_amount_from_@THIS?0]"
-			font = "hoi_16mbs"
 			position = {
 				x = 48
 				y = 100
 			}
+			pdx_tooltip_delayed = "trade_resource_amount_tt"
 		}
 		buttonType = {
 			name = "select_factories_resource_amount_button"
@@ -1017,6 +1009,7 @@ guiTypes = {
 				x = 71
 				y = 170
 			}
+			pdx_tooltip_delayed = "trade_resource_factory_cost_tt"
 		}
 		iconType = {
 			name = "industrial_complex_icon"
@@ -1025,6 +1018,39 @@ guiTypes = {
 				x = 25
 				y = 173
 			}
+			frame = 1
+			pdx_tooltip = "trade_resource_factory_cost_tt"
+		}
+		iconType = {
+			name = "time_icon"
+			spriteType = "GFX_trade_timing"
+			position = { 
+				x = 25
+				y = 243
+			}
+			pdx_tooltip = "trade_resource_time_cost_tt"
+		}
+		buttonType = {
+			name = "select_time_amount_button"
+			quadTextureSprite = "GFX_encyclopedia_country_selection_button"
+			text = "[?ROOT.buy_time_amount_from_@THIS?0]"
+			font = "hoi_16mbs"
+			position = {
+				x = 71
+				y = 240
+			}
+			pdx_tooltip_delayed = "trade_resource_time_cost_tt"
+		}
+		instantTextboxType = {
+			name = "select_buy_resource_amount_text"
+			position = { x = 67 y = 100 }
+			font = "hoi_16mbs"
+			text = "requested_resource_value"
+			maxWidth = 250
+			maxHeight = 48
+			format = center
+			vertical_alignment = center
+			alwaystransparent = yes
 		}
 	}
 	containerWindowType = {
@@ -1038,27 +1064,115 @@ guiTypes = {
 			quadTextureSprite = "GFX_FOCUS_FILTER_ICON_BG"
 			text = "select_resource_text"
 			font = "hoi_18mbs"
+			pdx_tooltip = "trade_resource_type_select_entry_tt"
 		}
 	}
 	containerWindowType = {
 		name = "sell_resource_container"
 		size = {
-			width = 500 
-			height = 500 
+			width = 400 
+			height = 280
 		}
-		background = {
-			name = "background"		
-			quadTextureSprite ="GFX_tiled_plain_bg"
+		position = { x = 92 y = 10 }
+		iconType = {
+			name = "select_resource_button"
+			quadTextureSprite = "GFX_FOCUS_FILTER_ICON_BG"
+			position = { 
+				x = 25
+				y = 43
+			}
+			pdx_tooltip_delayed = "trade_resource_amount_tt"
+		}
+		iconType = {
+			name = "industrial_complex_icon"
+			spriteType = "GFX_buildings_strip"
+			position = { 
+				x = 25
+				y = 113
+			}
+			frame = 1
+			pdx_tooltip_delayed = "trade_resource_factory_cost_tt"
+		}
+		iconType = {
+			name = "time_icon"
+			spriteType = "GFX_trade_timing"
+			position = { 
+				x = 25
+				y = 183
+			}
+			pdx_tooltip_delayed = "trade_resource_time_cost_tt"
+		}
+
+		iconType = {
+			name = "resource_amount_icon"
+			spriteType = "GFX_encyclopedia_country_selection_button"
+			position = {
+				x = 71
+				y = 40
+			}
+			frame = 1
+			pdx_tooltip = "trade_resource_type_tt"
+		}
+		iconType = {
+			name = "industrial_complex_amount_icon"
+			spriteType = "GFX_encyclopedia_country_selection_button"
+			position = {
+				x = 71
+				y = 110
+			}
+			frame = 1
+			pdx_tooltip_delayed = "trade_resource_factory_cost_tt"
+		}
+		iconType = {
+			name = "time_amount_icon"
+			spriteType = "GFX_encyclopedia_country_selection_button"
+			position = {
+				x = 71
+				y = 180
+			}
+			frame = 1
+			pdx_tooltip_delayed = "trade_resource_time_cost_tt"
+		}
+
+		instantTextboxType = {
+			name = "trade_resource_type"
+			position = { x = 36 y = 39 }
+			font = "hoi_16mbs"
+			text = "requested_resource_type"
+			maxWidth = 20
+			maxHeight = 20
+			format = center
+			pdx_tooltip = "trade_resource_type_tt"
 		}
 		instantTextboxType = {
-			name = "resource"
-			position = { x = 100 y = 100 }
+			name = "trade_resource_text"
+			position = { x = 88 y = 55 }
 			font = "hoi_16mbs"
 			text = "[?ROOT.buy_resource_amount_from_@THIS?0]"
 			maxWidth = 250
+			maxHeight = 48
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "trade_factory_text"
+			position = { x = 88 y = 125 }
+			font = "hoi_16mbs"
+			text = "[?ROOT.buy_factories_amount_from_@THIS]"
+			maxWidth = 250
 			maxHeight = 28
-			format = right
-			pdx_tooltip_delayed = ""
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "trade_time_text"
+			position = { x = 88 y = 195 }
+			font = "hoi_16mbs"
+			text = "[?ROOT.buy_time_amount_from_@THIS]"
+			maxWidth = 250
+			maxHeight = 28
+			format = center
+			alwaystransparent = yes
 		}
 	}
 }

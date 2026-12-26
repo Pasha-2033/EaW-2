@@ -1,5 +1,12 @@
 #state scope only
 labor_camp_modifier = {
+	#warehouse
+	state_production_speed_infrastructure_factor = modifier@labor_camp_repair_speed_factor
+	state_production_speed_common_warehouse_factor = modifier@labor_camp_repair_speed_factor
+	state_production_speed_minerals_warehouse_factor = modifier@labor_camp_repair_speed_factor
+	state_production_speed_metals_warehouse_factor = modifier@labor_camp_repair_speed_factor
+	state_production_speed_special_resources_warehouse_factor = modifier@labor_camp_repair_speed_factor
+	state_production_speed_rare_resources_warehouse_factor = modifier@labor_camp_repair_speed_factor
 	#common buildings
 	state_production_speed_infrastructure_factor = modifier@labor_camp_build_speed_factor
 	state_production_speed_aluminium_plant_factor = modifier@labor_camp_build_speed_factor
@@ -45,6 +52,11 @@ labor_camp_modifier = {
 	state_production_speed_canal_schneeschpark_factor = modifier@labor_camp_build_speed_factor
 	
 	state_repair_speed_infrastructure_factor = modifier@labor_camp_repair_speed_factor
+	state_repair_speed_common_warehouse_factor = modifier@labor_camp_repair_speed_factor
+	state_repair_speed_minerals_warehouse_factor = modifier@labor_camp_repair_speed_factor
+	state_repair_speed_metals_warehouse_factor = modifier@labor_camp_repair_speed_factor
+	state_repair_speed_special_resources_warehouse_factor = modifier@labor_camp_repair_speed_factor
+	state_repair_speed_rare_resources_warehouse_factor = modifier@labor_camp_repair_speed_factor
 	state_repair_speed_aluminium_plant_factor = modifier@labor_camp_repair_speed_factor
 	state_repair_speed_steel_plant_factor = modifier@labor_camp_repair_speed_factor
 	state_repair_speed_tungsten_plant_factor = modifier@labor_camp_repair_speed_factor

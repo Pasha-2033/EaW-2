@@ -29,6 +29,9 @@ resource_activity_modifier = {
 }
 #warehouses
 warehouse_activity = {
+	enable = { 
+		always = yes 
+	}
 	#minerals (for metals)
 	country_resource_cost_iron = mtth:neg_iron_required
 	country_resource_cost_bauxite = mtth:neg_bauxite_required
@@ -48,6 +51,13 @@ warehouse_activity = {
 	country_resource_cost_nuclear_fuel_secondary = mtth:neg_nuclear_fuel_secondary_required
 	country_resource_cost_thermonuclear_fuel = mtth:neg_thermonuclear_fuel_required
 	country_resource_cost_coal = mtth:neg_coal_required
+}
+#trade
+resource_trade = {
+	enable = { 
+		always = yes
+	}
+	civilian_factory_use = factories_by_trade
 }
 #separated coal modifiers - better tooltips (same resource consumed) 
 aluminium_activity_coal = {

@@ -20,6 +20,124 @@ on_actions = {
 				}
 				add_political_power = political_power_daily
 			}
+			#trade (contracts)
+			set_temp_variable = {
+				i = 0
+			}
+			while_loop_effect = {
+				limit = {
+					check_variable = {
+						i < contract_seller_time^num
+					}
+				}
+				subtract_from_temp_variable = {
+					contract_seller_time^i = 1
+				}
+				if = {
+					limit = {
+						check_variable = {
+							contract_seller_time^i < 1
+						}
+					}
+
+					add_to_variable = {
+						factories_by_trade = {
+							value = -1
+							multiply = contract_seller_price^i
+						}
+					}
+
+					remove_from_array = {
+						array = contract_seller
+						index = i
+					}
+					remove_from_array = {
+						array = contract_seller_time
+						index = i
+					}
+					remove_from_array = {
+						array = contract_seller_type
+						index = i
+					}
+					remove_from_array = {
+						array = contract_seller_size
+						index = i
+					}
+					remove_from_array = {
+						array = contract_seller_price
+						index = i
+					}
+					remove_from_array = {
+						array = contract_seller_time_initial
+						index = i
+					}
+				}
+				add_to_temp_variable = {
+					i = 1
+				}
+			}
+			set_temp_variable = {
+				i = 0
+			}
+			while_loop_effect = {
+				limit = {
+					check_variable = {
+						i < contract_buyer_time^num
+					}
+				}
+				subtract_from_temp_variable = {
+					contract_buyer_time^i = 1
+				}
+				if = {
+					limit = {
+						check_variable = {
+							contract_buyer_time^i < 1
+						}
+					}
+
+					set_temp_variable = {
+						neg_price = {
+							value = -1
+							multiply = contract_buyer_price^i
+						}
+					}
+					add_to_variable = {
+						factories_from_trade = neg_price
+					}
+					add_offsite_building = {
+						type = industrial_complex
+						level = neg_price
+					}
+
+					remove_from_array = {
+						array = contract_buyer
+						index = i
+					}
+					remove_from_array = {
+						array = contract_buyer_time
+						index = i
+					}
+					remove_from_array = {
+						array = contract_buyer_type
+						index = i
+					}
+					remove_from_array = {
+						array = contract_buyer_size
+						index = i
+					}
+					remove_from_array = {
+						array = contract_buyer_price
+						index = i
+					}
+					remove_from_array = {
+						array = contract_buyer_time_initial
+						index = i
+					}
+				}
+				add_to_temp_variable = {
+					i = 1
+				}
+			}
 		}
 	}
 }
