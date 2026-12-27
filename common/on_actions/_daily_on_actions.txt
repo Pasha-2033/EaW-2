@@ -30,7 +30,8 @@ on_actions = {
 						i < contract_seller_time^num
 					}
 				}
-				subtract_from_temp_variable = {
+				log = "i:[?i]"
+				subtract_from_variable = {
 					contract_seller_time^i = 1
 				}
 				if = {
@@ -85,7 +86,7 @@ on_actions = {
 						i < contract_buyer_time^num
 					}
 				}
-				subtract_from_temp_variable = {
+				subtract_from_variable = {
 					contract_buyer_time^i = 1
 				}
 				if = {

@@ -970,6 +970,14 @@ scripted_gui = {
 					}
 				}
 			}
+			info_button_click = {
+				set_variable = {
+					ROOT.encyclopedia_tab = 3
+				}
+				set_variable = {
+					ROOT.selected_global_mechanic = 5
+				}
+			}
 		}
 		properties = {
 			select_resource_button = {
@@ -990,5 +998,194 @@ scripted_gui = {
 		context_type = diplomacy_target_context
 		window_name = "sell_resource_container"
 		parent_window_token = diplomacy_tab
+	}
+	contracts_gui_show = {
+		context_type = player_context
+		window_name = "contract_show_switch"
+		parent_window_token = trade_tab
+		effects = {
+			switch_button_click = {
+				if = {
+					limit = {
+						has_country_flag = show_contracts
+					}
+					clr_country_flag = show_contracts
+				}
+				else = {
+					set_country_flag = show_contracts
+				}
+			}
+		}
+	}
+	contracts_gui = {
+		context_type = player_context
+		window_name = "contracts_container"
+		parent_window_token = trade_tab
+		dynamic_lists = {
+			contracts_grid = {
+				array = contract_seller
+				change_scope = no
+				index = contract_index
+				entry_container = "contract_entry"
+			}
+		}
+		visible = {
+			has_country_flag = show_contracts
+			check_variable = {
+				contract_seller^num > 0
+			}
+		}
+		triggers = {
+			country_seller_icon_majority_visible = {
+				var:contract_seller^contract_index = {
+					is_major = yes
+				}
+			}
+			contract_resource_type_visible = {
+				set_temp_variable = {
+					contract_resource_frame = {
+						value = 1
+						add = contract_seller_type^contract_index
+					}
+				}
+			}
+			trade_time_progressbar_visible = {
+				set_temp_variable = {
+					contract_trade_time_frame = {
+						value = 1
+						subtract = {
+							value = contract_seller_time^contract_index
+							divide = contract_seller_time_initial^contract_index
+						}
+						multiply = 100
+					}
+				}
+			}
+		}
+		effects = {
+			contract_break_click = {
+				var:contract_seller^contract_index = {
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = contract_breaker
+					}
+				}
+				custom_override_tooltip = {
+            		tooltip = "break_contract_effect_tt"
+					var:contract_seller^contract_index = {
+						set_temp_variable = {
+							neg_price = {
+								value = -1
+								multiply = contract_seller_price^contract_index
+							}
+						}
+						add_to_variable = {
+							factories_from_trade = neg_price
+						}
+						add_offsite_building = {
+							type = industrial_complex
+							level = neg_price
+						}
+						for_loop_effect = {
+							end = contract_buyer^num
+							value = i
+							if = {
+								limit = {
+									#find contruct in seller scope
+									check_variable = {
+										contract_buyer^i = ROOT
+									}
+									check_variable = {
+										contract_buyer_time^i = contract_seller_time^contract_index
+									}
+									check_variable = {
+										contract_buyer_type^i = contract_seller_type^contract_index
+									}
+									check_variable = {
+										contract_buyer_size^i = contract_seller_size^contract_index
+									}
+									check_variable = {
+										contract_buyer_price^i = contract_seller_price^contract_index
+									}
+									check_variable = {
+										contract_buyer_time_initial^i = contract_seller_time_initial^contract_index
+									}
+								}
+								remove_from_array = {
+									array = contract_buyer
+									index = i
+								}
+								remove_from_array = {
+									array = contract_buyer_time
+									index = i
+								}
+								remove_from_array = {
+									array = contract_buyer_type
+									index = i
+								}
+								remove_from_array = {
+									array = contract_buyer_size
+									index = i
+								}
+								remove_from_array = {
+									array = contract_buyer_price
+									index = i
+								}
+								remove_from_array = {
+									array = contract_buyer_time_initial
+									index = i
+								}
+								set_temp_variable = {
+									break = 1
+								}
+							}
+						}
+					}
+					add_to_variable = {
+						factories_by_trade = {
+							value = -1
+							multiply = contract_seller_price^contract_index
+						}
+					}
+
+
+					remove_from_array = {
+						array = contract_seller
+						index = contract_index
+					}
+					remove_from_array = {
+						array = contract_seller_time
+						index = contract_index
+					}
+					remove_from_array = {
+						array = contract_seller_type
+						index = contract_index
+					}
+					remove_from_array = {
+						array = contract_seller_size
+						index = contract_index
+					}
+					remove_from_array = {
+						array = contract_seller_price
+						index = contract_index
+					}
+					remove_from_array = {
+						array = contract_seller_time_initial
+						index = contract_index
+					}
+				}
+			}
+		}
+		properties = {
+			country_seller_icon = {
+				image = "[?contract_seller^contract_index.GetFlag]"
+			}
+			contract_resource_type = {
+				frame = contract_resource_frame
+			}
+			trade_time_progressbar = {
+				frame = contract_trade_time_frame
+			}
+		}
 	}
 }

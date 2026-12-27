@@ -775,6 +775,133 @@ defined_text = {
 	}
 }
 defined_text = {
+	name = "constract_resource_type_loc_tt"
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 1
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_BAUXITE"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 2
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_SCHEELITIS"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 3
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_CHROMITE"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 4
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_STEEL"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 5
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_ALUMINIUM"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 6
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_TUNGSTEN"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 7
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_CHROMIUM"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 8
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_OIL"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 9
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_RUBBER"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 10
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_CRYSTALS"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 11
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_FOOD"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 12
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_NUCLEAR_FUEL_PRIMARY"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 13
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_NUCLEAR_FUEL_SECONDARY"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 14
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_THERMONUCLEAR_FUEL"
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				contract_seller_type^contract_index = 15
+			}
+		}
+		localization_key = "PRODUCTION_MATERIALS_COAL"
+	}
+
+	text = {
+		localization_key = "PRODUCTION_MATERIALS_IRON"
+	}
+}
+defined_text = {
 	name = "get_stored_trade_resource_if_visible"
 	text = {
 		trigger = {
@@ -786,7 +913,7 @@ defined_text = {
 					limit = {
 						NOT = {
 							is_puppet_of = ROOT
-							#is_subject_of = ROOT
+							is_subject_of = ROOT
 						}
 					}
 					ROOT = {

@@ -175,6 +175,14 @@ defined_text = {
 		localization_key = global_mechanic_nuclear_program_name
 	}
 	text = {
+		trigger = {
+			check_variable = {
+				i = 5
+			}
+		}
+		localization_key = global_mechanic_warehouse_and_trade_name
+	}
+	text = {
 		localization_key = global_mechanic_loc_error
 	}
 }
@@ -219,6 +227,14 @@ defined_text = {
 			}
 		}
 		localization_key = global_mechanic_nuclear_program_desc
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				selected_global_mechanic = 5
+			}
+		}
+		localization_key = global_mechanic_warehouse_and_trade_desc
 	}
 	text = {
 		localization_key = global_mechanic_loc_error

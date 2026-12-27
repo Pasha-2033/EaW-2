@@ -1052,6 +1052,15 @@ guiTypes = {
 			vertical_alignment = center
 			alwaystransparent = yes
 		}
+		buttonType = {
+			name = "info_button"
+			position = { x = 0 y = 43 }
+			quadTextureSprite = "GFX_info"
+			buttonFont = "Main_14_black"
+			Orientation = "UPPER_RIGHT"
+			clicksound = click_close
+			pdx_tooltip = "find_info_in_encyclopedia"
+		}
 	}
 	containerWindowType = {
 		name = "select_resource_entry"
@@ -1173,6 +1182,141 @@ guiTypes = {
 			maxHeight = 28
 			format = center
 			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {
+		name = "contracts_container"
+		size = {
+			width = 450
+			height = 400
+		}
+		background = {
+			name = "background"		
+			quadTextureSprite ="GFX_tiled_plain_bg"
+		}
+		verticalScrollbar = "right_vertical_slider"
+		margin = { 
+			top = 8 
+			bottom = 8
+		}	
+		position = {
+			x = 689
+			y = 0
+		}
+		gridBoxType = {
+			name = "contracts_grid"
+			size = {
+				width = 430
+				height = 100%%
+			}
+			slotsize = {
+				width = 430
+				height = 100
+			}
+			add_horizontal = no
+		}
+	}
+	containerWindowType = {
+		name = "contract_entry"
+		size = {
+			width = 430
+			height = 100
+		}
+		background = {
+			name = "background"		
+			quadTextureSprite ="GFX_tiled_plain_bg"
+		}
+		iconType = {
+			name = "country_seller_icon"
+			spriteType = "GFX_flag_medium"
+			pdx_tooltip_delayed = "country_seller_icon_tt"
+			position = {
+				x = 25
+				y = 32
+			}
+		}
+		iconType = {
+			name = "country_seller_icon_majority"
+			spriteType = "GFX_major_country_flag_overlay"
+			scale = 1.75
+			alwaystransparent = yes
+			position = {
+				x = 20
+				y = 28
+			}
+		}
+		instantTextboxType = {
+			name = "contract_time_text"
+			position = { x = 105 y = 30 }
+			font = "hoi_16mbs"
+			text = "contract_time_text"
+			maxWidth = 250
+			maxHeight = 28
+			format = left
+		}
+		instantTextboxType = {
+			name = "contract_civ_text"
+			position = { x = 65 y = 30 }
+			font = "hoi_16mbs"
+			text = "contract_civ_text"
+			maxWidth = 250
+			maxHeight = 28
+			format = right
+		}
+		containerWindowType = {
+			name = "track"
+			position = {
+				x = 105
+				y = 54
+			}
+			size = {
+				width = 210
+				height = 18
+			}
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_scroll_track_horisontal"
+			}
+		}
+		iconType = {
+			name = "trade_time_progressbar"
+			position = {
+				x = 111
+				y = 59
+			}
+			spriteType = "GFX_plant_power_progressbar"
+		}
+		iconType = {
+			name = "contract_resource_type"
+			spriteType = "GFX_resources_strip"
+			scale = 1.5
+			position = {
+				x = 325
+				y = 32
+			}
+			pdx_tooltip_delayed = "constract_resource_type_tt"
+		}
+		buttonType = {
+			name = "contract_break"
+			quadTextureSprite = "GFX_cancel_import_button"
+			position = {
+				x = 380
+				y = 30
+			}
+			scale = 1.3
+			pdx_tooltip_delayed = "contract_break_tt"
+		}
+	}
+	containerWindowType = {
+		name = "contract_show_switch"
+		position = {
+			x = -112
+			y = 10
+		}
+		orientation = UPPER_RIGHT
+		buttonType = {
+			name = "switch_button"
+			quadTextureSprite = "GFX_closebutton"
 		}
 	}
 }
