@@ -51,10 +51,10 @@ init_surplus_appropriation = {
 	#prevent initial negative storage
 	if = {
 		limit = {
-			has_variable = food_storage_value
+			has_variable = food_stored
 		}
 		clamp_variable = {
-			var = food_storage_value
+			var = food_stored
 			min = 0
 		}
 	}
@@ -120,7 +120,7 @@ init_surplus_appropriation = {
 		if = {
 			limit = {
 				check_variable = {
-					food_storage_value > 0
+					food_stored > 0
 				}
 			}
 			for_loop_effect = {

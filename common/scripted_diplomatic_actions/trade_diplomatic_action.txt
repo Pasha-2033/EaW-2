@@ -20,26 +20,14 @@ scripted_diplomatic_actions = {
 		}
 		can_be_accepted = {
 			NOT = {
-				if = {
-					limit = {
+				meta_trigger = {
+					text = {
 						check_variable = {
-							ROOT.buy_resource_index_from_@THIS = 11 #ingex of food
+							[R]_stored < ROOT.buy_resource_amount_from_@THIS
 						}
 					}
-					check_variable = {
-						food_storage_value < ROOT.buy_resource_amount_from_@THIS
-					}
+					R = "[?global.resource_tokens^ROOT.buy_resource_index_from_@THIS.GetTokenKey]"
 				}
-				else = {
-					meta_trigger = {
-						text = {
-							check_variable = {
-								[R]_stored < ROOT.buy_resource_amount_from_@THIS
-							}
-						}
-						R = "[?global.resource_tokens^ROOT.buy_resource_index_from_@THIS.GetTokenKey]"
-					}
-				} 
 			}
 		}
 		cost = 0

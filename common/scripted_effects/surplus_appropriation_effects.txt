@@ -114,7 +114,7 @@ calc_surplus_appropriation_real_values = {
 	if = {
 		limit = {
 			check_variable = {
-				negative_food_storage_change > food_storage_value
+				negative_food_storage_change > food_stored
 			}
 		}
 		if = {
@@ -126,7 +126,7 @@ calc_surplus_appropriation_real_values = {
 			set_temp_variable = {
 				food_vs_consumtion = {
 					value = modifier@food_gain
-					add = food_storage_value
+					add = food_stored
 					divide = negative_food_storage_change
 				}
 			}
@@ -145,7 +145,7 @@ calc_surplus_appropriation_real_values = {
 		}
 		else = {
 			add_to_temp_variable = {
-				food_vs_consumtion = food_storage_value
+				food_vs_consumtion = food_stored
 			}
 			divide_temp_variable = {
 				food_vs_consumtion = sa_consumtion_sum
@@ -185,7 +185,7 @@ calc_surplus_appropriation_real_values = {
 		}
 	}
 	clamp_variable = {
-		var = food_storage_value
+		var = food_stored
 		min = 0
 		max = current_special_resources_capacity
 	}
@@ -235,10 +235,10 @@ sa_tick_effects = {
 	}
 	else = {
 		add_to_variable = {
-			food_storage_value = food_storage_change
+			food_stored = food_storage_change
 		}
 		clamp_variable = {
-			var = food_storage_value
+			var = food_stored
 			min = 0
 		}
 		calc_surplus_appropriation_real_values = yes
@@ -297,7 +297,7 @@ add_to_food_storage = {
 	}
 	clamp_temp_variable = {
 		var = delta_food_storage
-		max = food_storage_value
+		max = food_stored
 	}
 	if = {
 		limit = {
@@ -311,7 +311,7 @@ add_to_food_storage = {
 			delta_food_storage = -1
 		}
 		add_to_variable = {
-			food_storage_value = delta_food_storage
+			food_stored = delta_food_storage
 		}
 		calc_surplus_appropriation_real_values = yes
 		calc_surplus_appropriation_min_value = yes
@@ -329,7 +329,7 @@ add_to_food_storage = {
 				surplus_appropriation_mod_values^i = 5
 			}
 		}
-		custom_effect_tooltip = change_food_storage_value
+		custom_effect_tooltip = change_food_stored
 	}
 }
 #IMPORTANT FOR GUI: CALL THIS IF YOU WANT TO DISABLE, DON`t JUST SET COUNTRY FLAG
