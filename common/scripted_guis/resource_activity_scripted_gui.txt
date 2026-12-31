@@ -1188,4 +1188,73 @@ scripted_gui = {
 			}
 		}
 	}
+	fuel_oil_fired_CHPs = {
+		context_type = player_context
+		window_name = "oil_to_coal_container"
+		parent_window_token = trade_tab
+		dynamic_lists = {
+			oil_to_coal_grid = {
+				array = global.power_slider_array
+				change_scope = no
+				entry_container = "oil_to_coal_slider_button_entry"
+				index = oil_to_coal_value
+			}
+		}
+		triggers = {
+			oil_to_coal_slider_visible = {
+				set_temp_variable = {
+					oil_to_coal_slider_x_pos = {
+						value = oil_to_coal_percent
+						multiply = 200
+					}
+				}
+			}
+			oil_to_coal_progressbar_visible = {
+				set_temp_variable = {
+					oil_to_coal_progressbar_x_pos = {
+						value = oil_to_coal_percent
+						multiply = 100
+					}
+				}
+			}
+			oil_to_coal_decrease_click_enabled = {
+				check_variable = {
+					oil_to_coal_percent > 0
+				}
+			}
+			oil_to_coal_increase_click_enabled = {
+				check_variable = {
+					oil_to_coal_percent < 1
+				}
+			}
+		}
+		effects = {
+			oil_to_coal_slider_button_click = {
+				set_variable = {
+					oil_to_coal_percent = {
+						value = oil_to_coal_value
+						divide = 100
+					}
+				}
+			}
+			oil_to_coal_decrease_click = {
+				subtract_from_variable = {
+					oil_to_coal_percent = 0.01
+				}
+			}
+			oil_to_coal_increase_click = {
+				add_to_variable = {
+					oil_to_coal_percent = 0.01
+				}
+			}
+		}
+		properties = {
+			oil_to_coal_slider = {
+				x = oil_to_coal_slider_x_pos
+			}
+			oil_to_coal_progressbar = {
+				frame = oil_to_coal_progressbar_x_pos
+			}
+		}
+	}
 }

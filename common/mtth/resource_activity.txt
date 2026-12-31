@@ -290,140 +290,102 @@ rare_resources_capacity = {
 
 
 neg_iron_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = iron_required
-	}
-	modifier = {
-		factor = -1
+		factor = iron_required
 	}
 }
 neg_bauxite_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = bauxite_required
-	}
-	modifier = {
-		factor = -1
+		factor = bauxite_required
 	}
 }
 neg_scheelitis_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = scheelitis_required
-	}
-	modifier = {
-		factor = -1
+		factor = scheelitis_required
 	}
 }
 neg_chromite_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = chromite_required
-	}
-	modifier = {
-		factor = -1
+		factor = chromite_required
 	}
 }
 
 neg_steel_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = steel_required
-	}
-	modifier = {
-		factor = -1
+		factor = steel_required
 	}
 }
 neg_aluminium_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = aluminium_required
-	}
-	modifier = {
-		factor = -1
+		factor = aluminium_required
 	}
 }
 neg_tungsten_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = tungsten_required
-	}
-	modifier = {
-		factor = -1
+		factor = tungsten_required
 	}
 }
 neg_chromium_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = chromium_required
-	}
-	modifier = {
-		factor = -1
+		factor = chromium_required
 	}
 }
 
 neg_oil_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = oil_required
-	}
-	modifier = {
-		factor = -1
+		factor = oil_required
 	}
 }
 neg_rubber_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = rubber_required
-	}
-	modifier = {
-		factor = -1
+		factor = rubber_required
 	}
 }
 neg_crystals_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = crystals_required
-	}
-	modifier = {
-		factor = -1
+		factor = crystals_required
 	}
 }
 
 neg_nuclear_fuel_primary_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = nuclear_fuel_primary_required
-	}
-	modifier = {
-		factor = -1
+		factor = nuclear_fuel_primary_required
 	}
 }
 neg_nuclear_fuel_secondary_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = nuclear_fuel_secondary_required
-	}
-	modifier = {
-		factor = -1
+		factor = nuclear_fuel_secondary_required
 	}
 }
 neg_thermonuclear_fuel_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = thermonuclear_fuel_required
-	}
-	modifier = {
-		factor = -1
+		factor = thermonuclear_fuel_required
 	}
 }
 neg_coal_required = {
-	base = 0
+	base = -1
 	modifier = {
-		add = coal_required
+		factor = coal_required
 	}
+}
+
+neg_oil_to_coal_output = {
+	base = -1
 	modifier = {
-		factor = -1
+		factor = oil_to_coal_output
 	}
 }

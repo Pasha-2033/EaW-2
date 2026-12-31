@@ -8,6 +8,7 @@ reserve_fund_modifier = {
 	political_power_gain = 1
 }
 resource_activity_modifier = {
+	icon = GFX_idea_clockwerk_economy			#to do (change)
 	enable = { 
 		always = yes 
 	}
@@ -29,6 +30,7 @@ resource_activity_modifier = {
 }
 #warehouses
 warehouse_activity = {
+	icon = GFX_idea_clockwerk_economy			#to do (change)
 	enable = { 
 		always = yes 
 	}
@@ -58,6 +60,15 @@ resource_trade = {
 		always = yes
 	}
 	civilian_factory_use = factories_by_trade
+}
+#oil to coal (energu conversion)
+oil_to_coal = {
+	icon = GFX_idea_clockwerk_economy			#to do (change)
+	enable = {
+		always = yes
+	}
+	country_resource_cost_oil = oil_to_coal_consumption
+	country_resource_cost_coal = mtth:neg_oil_to_coal_output
 }
 #separated coal modifiers - better tooltips (same resource consumed) 
 aluminium_activity_coal = {

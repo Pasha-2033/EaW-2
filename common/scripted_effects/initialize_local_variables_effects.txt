@@ -35,6 +35,47 @@ init_surplus_appropriation = {
 	resize_array = {
 		consumers = 3
 	}
+	#init warehouse cap vars
+	if = {
+		limit = {
+			NOT = {
+				has_variable = current_mineral_capacity
+			}
+		}
+		set_variable = {
+			current_mineral_capacity = constant:warehouse_base.basic_mineral_capacity
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_variable = current_metal_capacity
+			}
+		}
+		set_variable = {
+			current_metal_capacity = constant:warehouse_base.basic_metal_capacity
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_variable = current_special_resources_capacity
+			}
+		}
+		set_variable = {
+			current_special_resources_capacity = constant:warehouse_base.basic_special_resources_capacity
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_variable = current_rare_resources_capacity
+			}
+		}
+		set_variable = {
+			current_rare_resources_capacity = constant:warehouse_base.basic_rare_resources_capacity
+		}
+	}
 	#add modifiers of mechanic
 	add_dynamic_modifier = {
 		modifier = surplus_appropriation_civil_modifier

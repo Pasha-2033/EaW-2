@@ -105,6 +105,7 @@ calc_coal_impact = {
 			value = resource@coal
 			add = total_coal_by_all
 			subtract = coal_required
+			subtract = oil_to_coal_output
 		}
 	}
 	#total coal setup
@@ -250,21 +251,50 @@ calc_coal_impact = {
 		set_variable = {
 			coal_required = 0
 		}
+		set_variable = {
+			industry_efficiency_by_coal = total_coal_by_all
+		}
 		add_to_variable = {
 			coal_stored = resource@coal
 		}
 	}
-	divide_variable = {
-		industry_efficiency_by_coal = total_coal_by_all
-	}
 	set_temp_variable = {
-		min_value = {
-			value = modifier@industry_min_efficiency_by_coal
+		current_oil_pool = {
+			value = resource@oil
+			add = synthetic_refinery_consumption
+			subtract = oil_required
+			add = oil_to_coal_consumption
+			add = oil_stored
+			divide = {
+				value = total_coal_by_all
+				subtract = industry_efficiency_by_coal
+				multiply = 1.25 #75% conversion efficiency
+			}
 			clamp = {
-				min = min_value
-				max = 1
+				min = 0 
+				max = 1 
 			}
 		}
+	}
+	set_variable = { #if still no coal - require energy from oil
+		oil_to_coal_consumption = {
+			value = total_coal_by_all
+			subtract = industry_efficiency_by_coal
+			multiply = 1.25 #75% conversion efficiency
+			multiply = oil_to_coal_percent
+			multiply = current_oil_pool
+		}
+	}
+	set_variable = {
+		oil_to_coal_output = {
+			value = total_coal_by_all
+			subtract = industry_efficiency_by_coal
+			multiply = oil_to_coal_percent
+			multiply = current_oil_pool
+		}
+	}
+	divide_variable = {
+		industry_efficiency_by_coal = total_coal_by_all
 	}
 }
 calc_resource_aluminium = {
@@ -907,6 +937,7 @@ calc_resource_synthetic = {
 			value = resource@oil
 			add = synthetic_refinery_consumption
 			subtract = oil_required
+			add = oil_to_coal_consumption
 		}
 	}
 	set_temp_variable = {

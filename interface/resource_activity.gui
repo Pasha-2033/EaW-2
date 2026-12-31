@@ -1201,7 +1201,7 @@ guiTypes = {
 		}	
 		position = {
 			x = 689
-			y = 0
+			y = 100
 		}
 		gridBoxType = {
 			name = "contracts_grid"
@@ -1317,6 +1317,125 @@ guiTypes = {
 		buttonType = {
 			name = "switch_button"
 			quadTextureSprite = "GFX_closebutton"
+		}
+	}
+	containerWindowType = {
+		name = "oil_to_coal_container"
+		size = {
+			width = 450
+			height = 100
+		}
+		position = {
+			x = 690
+			y = 0
+		}
+		background = {
+			name = "background"		
+			quadTextureSprite ="GFX_tiled_plain_bg"
+		}
+		instantTextboxType = {
+			name = "oil_to_coal_header"
+			position = { x = 25 y = 10 }
+			font = "hoi_20b"
+			text = "oil_to_coal_header"
+			maxWidth = 250
+			maxHeight = 28
+			format = left
+			pdx_tooltip_delayed = "oil_to_coal_header_tt"
+		}
+		instantTextboxType = {
+			name = "oil_to_coal_text"
+			position = { x = 83 y = 40 }
+			font = "hoi_16mbs"
+			text = "[?oil_to_coal_percent|0%]"
+			maxWidth = 250
+			maxHeight = 28
+			format = center
+			pdx_tooltip_delayed = "oil_to_coal_text_tt"
+		}
+		containerWindowType = {
+			name = "track"
+			position = {
+				x = 105
+				y = 64
+			}
+			size = {
+				width = 210
+				height = 18
+			}
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_scroll_track_horisontal"
+			}
+		}
+		iconType = {
+			name = "oil_to_coal_progressbar"
+			position = {
+				x = 111
+				y = 69
+			}
+			spriteType = "GFX_plant_power_progressbar"
+		}
+		containerWindowType = {
+			name = "oil_to_coal_slider_container"
+			position = {
+				x = 102
+				y = 65
+			}
+			size = {
+				width = 200
+				height = 16
+			}
+			iconType = {
+				name = "oil_to_coal_slider"
+				spriteType = "GFX_scroll_drager"
+				alwaystransparent = yes
+			}
+		}
+		buttonType = {
+			name = "oil_to_coal_decrease"
+			quadTextureSprite = "GFX_scroll_left"
+			position = { 
+				x = 85 
+				y = 64 
+			}
+			pdx_tooltip_delayed = "oil_to_coal_text_tt"
+		}
+		buttonType = {
+			name = "oil_to_coal_increase"
+			quadTextureSprite = "GFX_scroll_right"
+			position = { 
+				x = 315
+				y = 64
+			}
+			pdx_tooltip_delayed = "oil_to_coal_text_tt"
+		}
+		gridBoxType = {
+			name = "oil_to_coal_grid"
+			size = {
+				width = 200
+				height = 10
+			}
+			position = {
+				x = 10
+				y = 68
+			}
+			slotsize = {
+				width = 2
+				height = 10
+			}
+		}
+	}
+	containerWindowType = {
+		name = "oil_to_coal_slider_button_entry"
+		size = {
+			width = 2
+			height = 10
+		}
+		buttonType = {
+			name = "oil_to_coal_slider_button"
+			quadTextureSprite = "GFX_slider_2px"
+			pdx_tooltip_delayed = "oil_to_coal_text_tt"
 		}
 	}
 }
