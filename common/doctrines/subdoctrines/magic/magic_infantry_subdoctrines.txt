@@ -566,7 +566,10 @@ subdoctrine_windigo_horrors_superiority = {
     xp_type = army
     visible = {
         has_doctrine = magic_special_forces
-        has_country_leader = ICE_windigo
+        has_country_leader = {
+            character = ICE_windigo
+            ruling_only = yes
+        }
     }
 
     rewards = {

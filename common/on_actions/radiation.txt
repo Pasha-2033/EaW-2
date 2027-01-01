@@ -29,12 +29,8 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						owner = {
-							divisions_in_state = {
-								unit = CBRN_unit
-								size > 0
-								state = PREV
-							}
+						any_state_division = {
+							division_has_majority_template = CBRN_unit
 						}
 					}
 					if = {

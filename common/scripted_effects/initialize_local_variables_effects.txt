@@ -99,6 +99,11 @@ init_surplus_appropriation = {
 			min = 0
 		}
 	}
+	else = {
+		set_variable = {
+			food_stored = 0
+		}
+	}
 	#init mechanic
 	if = {
 		limit = {

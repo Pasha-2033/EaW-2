@@ -16,22 +16,6 @@ music = {
 			factor = 2
 			has_war = yes
 		}
-		modifier = {
-			factor = 2
-			has_war = yes
-			OR = {
-				AND = {
-					tag = CHN
-					surrender_progress > 70
-				}
-				AND = {
-					has_war_with = CHN
-					CHN = {
-						surrender_progress > 85
-					}
-				}
-			}
-		}
 	}
 }
 
@@ -65,19 +49,8 @@ music = {
 			has_war = no
 		}
 		modifier = {
-			factor = 1.5
-			has_war_with = CHN
-		}
-		modifier = {
 			factor = 0.25
 			has_government = fascism
-		}
-		modifier = {
-			factor = 2
-			has_war_with = CHN
-			CHN = {
-				surrender_progress > 10
-			}
 		}
 	}
 }
@@ -95,17 +68,6 @@ music = {
 			factor = 1.5
 			tag = STG
 		}
-		modifier = {
-			factor = 2
-			tag = STG
-			has_war_with = CHN
-		}
-		modifier = {
-			factor = 2
-			tag = STG
-			has_war_with = CHN
-			surrender_progress > 20
-		}
 	}
 }
 
@@ -114,24 +76,6 @@ music = {
 	
 	chance = {
 		factor = 1
-		modifier = {
-			factor = 0
-			has_war = no
-			CHN = {
-				has_war = no
-			}
-		}
-		modifier = {
-			factor = 1.5
-			OR = {
-				tag = EQS
-				tag = CHN
-			}
-		}
-		modifier = {
-			factor = 2
-			has_war_with = CHN
-		}
 	}
 }
 

@@ -2,9 +2,6 @@
 has_excessive_army_size = {
 	#first calculate how much manpower all the battalions need if they were at full strength
 	set_temp_variable = { total_manpower_need = 0 }
-	set_temp_variable = { num_batt = num_battalions_with_type@amphibious_armor }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }
 	set_temp_variable = { num_batt = num_battalions_with_type@amphibious_mechanized }
 	multiply_temp_variable = { num_batt = 1.2 }
 	add_to_temp_variable = { total_manpower_need = num_batt }	
@@ -101,34 +98,6 @@ has_excessive_army_size = {
 	add_to_temp_variable = { total_manpower_need = num_batt }
 	set_temp_variable = { num_batt = num_battalions_with_type@signal_company }
 	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }
-	set_temp_variable = { num_batt = num_battalions_with_type@light_sp_anti_air_brigade }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }	
-	set_temp_variable = { num_batt = num_battalions_with_type@medium_sp_anti_air_brigade }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }
-	set_temp_variable = { num_batt = num_battalions_with_type@heavy_sp_anti_air_brigade }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }
-	set_temp_variable = { num_batt = num_battalions_with_type@super_heavy_sp_anti_air_brigade }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }	
-	set_temp_variable = { num_batt = num_battalions_with_type@modern_sp_anti_air_brigade }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }
-	set_temp_variable = { num_batt = num_battalions_with_type@light_sp_artillery_brigade }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }	
-	set_temp_variable = { num_batt = num_battalions_with_type@medium_sp_artillery_brigade }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }
-	set_temp_variable = { num_batt = num_battalions_with_type@heavy_sp_artillery_brigade }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }
-	set_temp_variable = { num_batt = num_battalions_with_type@super_heavy_sp_artillery_brigade }
-	multiply_temp_variable = { num_batt = 0.5 }
-	add_to_temp_variable = { total_manpower_need = num_batt }	
 	add_to_temp_variable = { total_manpower_need = num_batt }
 	set_temp_variable = { num_batt = num_battalions_with_type@light_sp_anti_air_brigade }
 	multiply_temp_variable = { num_batt = 0.5 }
